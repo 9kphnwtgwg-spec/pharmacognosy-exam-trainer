@@ -155,7 +155,7 @@ function home(){
    <select id="fWhich"><option value="new">优先没做过</option><option value="all">全部随机</option><option value="order">按题号顺序</option></select>
    <input type="number" id="fN" value="30" min="1" max="360" style="width:80px"> 题</div>
    <button class="btn" onclick="freeStart()">开始</button></div>
-  <div class="card"><h3>⏱ 仿真模拟考</h3><p class="kbd">与原版一致：单选 70 + 判断 60 = 100 分，限时 30 分钟，错题池优先混入。答题时不显示对错与答案，选完自动进入下一题，交卷后可复盘。</p>
+  <div class="card"><h3>⏱ 仿真模拟考</h3><p class="kbd">与原版一致：单选 70 + 判断 60 = 100 分，限时 30 分钟，错题池优先混入。答题时不显示对错与答案，选完自动进入下一题；交卷前可用答题卡返回修改，交卷后可复盘。</p>
    <button class="btn" onclick="startExam()">开始模拟考</button></div>`;
 }
 function freeStart(){
@@ -181,15 +181,17 @@ function renderCard(){
   const hideAns=P.exam&&!P.done;
   let opts='';
   if(q.t==='s'){
-    it.ord.forEach((k,pos)=>{const v=L[k];let c='opt';if(a!==undefined){c+=' lock';if(hideAns){if(v===a)c+=' sel'}else if(v===q.a)c+=' right';else if(v===a)c+=' wrong'}
+    it.ord.forEach((k,pos)=>{const v=L[k];let c='opt';if(a!==undefined){if(!hideAns)c+=' lock';if(hideAns){if(v===a)c+=' sel'}else if(v===q.a)c+=' right';else if(v===a)c+=' wrong'}
       opts+=`<div class="${c}" onclick="answer('${v}')"><b>${L[pos]}.</b> ${esc(optText(q.o[k]))}</div>`});
   }else{
-    opts='<div class="jrow">'+['对','错'].map(v=>{let c='opt';if(a!==undefined){c+=' lock';if(hideAns){if(v===a)c+=' sel'}else if(v===q.a)c+=' right';else if(v===a)c+=' wrong'}return `<div class="${c}" onclick="answer('${v}')">${v==='对'?'√ 正确':'× 错误'}</div>`}).join('')+'</div>';
+    opts='<div class="jrow">'+['对','错'].map(v=>{let c='opt';if(a!==undefined){if(!hideAns)c+=' lock';if(hideAns){if(v===a)c+=' sel'}else if(v===q.a)c+=' right';else if(v===a)c+=' wrong'}return `<div class="${c}" onclick="answer('${v}')">${v==='对'?'√ 正确':'× 错误'}</div>`}).join('')+'</div>';
   }
   let res='';
   if(a!==undefined&&!hideAns){
     const ok=a===q.a,disp=q.t==='s'?L[it.ord.indexOf(L.indexOf(q.a))]+'．'+esc(optText(q.o[L.indexOf(q.a)])):q.a;
     res=`<div class="res ${ok?'ok':'bad'}">${ok?'✓ 回答正确':'✗ 回答错误'}　正确答案：${disp}${r.inPool?`　<span class="tag w">错题池 · 连对 ${r.streak}/${S.cfg.need}</span>`:''}</div>`+(P.exam&&!P.done?'<div class="kbd">交卷后可看解析</div>':expHtml(q));
+  }else if(hideAns&&a!==undefined){
+    res='<div class="kbd">已作答，可选择其他选项修改；交卷后显示答案与解析。</div>';
   }
   const sheet=P.list.map((x,k)=>{const aa=P.ans[k];return `<span class="${k===P.i?'cur ':''}${aa===undefined?'':(hideAns?'sel':(aa===x.q.a?'ok':'bad'))}" onclick="P.i=${k};renderCard()">${k+1}</span>`}).join('');
   const nOk=Object.entries(P.ans).filter(([k,v])=>v===P.list[k].q.a).length,nA=Object.keys(P.ans).length;
@@ -205,7 +207,7 @@ function renderCard(){
     <button class="btn g s" onclick="toggleMaster('${q.id}')">${r.mastered?'取消已掌握':'✔ 标为已掌握'}</button>
     <button class="btn r s" onclick="go('home')">结束</button></div>
    <div class="kbd shortcut">快捷键：1-4 / A-D 选择，←/→ 切题，J=对 F=错，S 标星</div></div>
-   <div class="card"><b>答题卡</b><div class="sheet">${sheet}</div></div>`;
+   <div class="card"><b>答题卡</b>${hideAns?'<span class="kbd">　交卷前可点题号返回修改</span>':''}<div class="sheet">${sheet}</div></div>`;
 }
 function expHtml(q){
   const note=S.notes[q.id]||'',r=R(q.id);
@@ -218,7 +220,8 @@ function expHtml(q){
    <h4>✏️ 我的错因笔记</h4><textarea placeholder="写下自己为什么错，例如：把校准和检定搞混了" oninput="S.notes['${q.id}']=this.value;save()">${esc(note)}</textarea></div>`;
 }
 function answer(v){
-  if(P.ans[P.i]!==undefined)return;
+  const activeExam=P.exam&&!P.done;
+  if(P.ans[P.i]!==undefined&&(!activeExam||P.ans[P.i]===v))return;
   clearAutoNext();
   P.ans[P.i]=v;
   const cur=P,idx=P.i,ok=v===P.list[idx].q.a;
