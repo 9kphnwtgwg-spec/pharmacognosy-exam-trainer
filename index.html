@@ -28,6 +28,7 @@ label.ck{font-size:14px;display:flex;align-items:center;gap:4px;cursor:pointer}
 .opt.right{background:#e8f7ee;border-color:#2ea44f;color:#17602c}
 .opt.wrong{background:#ffecec;border-color:#d93025;color:#a31515}
 .opt.lock{pointer-events:none}
+.opt.sel{background:#eef2ff;border-color:#2b5ecb;color:#1a3a8a}
 .jrow{display:flex;gap:10px}.jrow .opt{flex:1;text-align:center}
 .exp{margin-top:14px;border-top:1px dashed #dfe4ef;padding-top:12px;font-size:14.5px}
 .exp h4{font-size:13px;color:#2b5ecb;margin:10px 0 3px}
@@ -37,7 +38,7 @@ label.ck{font-size:14px;display:flex;align-items:center;gap:4px;cursor:pointer}
 .res.ok{background:#e8f7ee;color:#17602c}.res.bad{background:#ffecec;color:#a31515}
 .sheet{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .sheet span{width:34px;height:30px;line-height:30px;text-align:center;border-radius:6px;background:#eef1f7;font-size:12px;cursor:pointer}
-.sheet span.cur{outline:2px solid #2b5ecb}.sheet span.ok{background:#c9f0d6}.sheet span.bad{background:#ffd2d2}
+.sheet span.cur{outline:2px solid #2b5ecb}.sheet span.sel{background:#dbe6ff}.sheet span.ok{background:#c9f0d6}.sheet span.bad{background:#ffd2d2}
 .bar{height:8px;background:#eef1f7;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#2b5ecb}
 .list .item{border-bottom:1px solid #eef0f5;padding:10px 0}
 .hidden{display:none}
@@ -154,7 +155,7 @@ function home(){
    <select id="fWhich"><option value="new">优先没做过</option><option value="all">全部随机</option><option value="order">按题号顺序</option></select>
    <input type="number" id="fN" value="30" min="1" max="360" style="width:80px"> 题</div>
    <button class="btn" onclick="freeStart()">开始</button></div>
-  <div class="card"><h3>⏱ 仿真模拟考</h3><p class="kbd">与原版一致：单选 70 + 判断 60 = 100 分，限时 30 分钟，错题池优先混入。</p>
+  <div class="card"><h3>⏱ 仿真模拟考</h3><p class="kbd">与原版一致：单选 70 + 判断 60 = 100 分，限时 30 分钟，错题池优先混入。答题时不显示对错与答案，选完自动进入下一题，交卷后可复盘。</p>
    <button class="btn" onclick="startExam()">开始模拟考</button></div>`;
 }
 function freeStart(){
@@ -177,22 +178,24 @@ function optOrder(q){if(q.t!=='s')return null;const o=[0,1,2,3];return S.cfg.shu
 function optText(o){return o.replace(/^（[A-D]）/,'')}
 function renderCard(){
   const it=P.list[P.i],q=it.q,a=P.ans[P.i],r=R(q.id),L='ABCD';
+  const hideAns=P.exam&&!P.done;
   let opts='';
   if(q.t==='s'){
-    it.ord.forEach((k,pos)=>{const v=L[k];let c='opt';if(a!==undefined){c+=' lock';if(v===q.a)c+=' right';else if(v===a)c+=' wrong'}
+    it.ord.forEach((k,pos)=>{const v=L[k];let c='opt';if(a!==undefined){c+=' lock';if(hideAns){if(v===a)c+=' sel'}else if(v===q.a)c+=' right';else if(v===a)c+=' wrong'}
       opts+=`<div class="${c}" onclick="answer('${v}')"><b>${L[pos]}.</b> ${esc(optText(q.o[k]))}</div>`});
   }else{
-    opts='<div class="jrow">'+['对','错'].map(v=>{let c='opt';if(a!==undefined){c+=' lock';if(v===q.a)c+=' right';else if(v===a)c+=' wrong'}return `<div class="${c}" onclick="answer('${v}')">${v==='对'?'√ 正确':'× 错误'}</div>`}).join('')+'</div>';
+    opts='<div class="jrow">'+['对','错'].map(v=>{let c='opt';if(a!==undefined){c+=' lock';if(hideAns){if(v===a)c+=' sel'}else if(v===q.a)c+=' right';else if(v===a)c+=' wrong'}return `<div class="${c}" onclick="answer('${v}')">${v==='对'?'√ 正确':'× 错误'}</div>`}).join('')+'</div>';
   }
   let res='';
-  if(a!==undefined){
+  if(a!==undefined&&!hideAns){
     const ok=a===q.a,disp=q.t==='s'?L[it.ord.indexOf(L.indexOf(q.a))]+'．'+esc(optText(q.o[L.indexOf(q.a)])):q.a;
     res=`<div class="res ${ok?'ok':'bad'}">${ok?'✓ 回答正确':'✗ 回答错误'}　正确答案：${disp}${r.inPool?`　<span class="tag w">错题池 · 连对 ${r.streak}/${S.cfg.need}</span>`:''}</div>`+(P.exam&&!P.done?'<div class="kbd">交卷后可看解析</div>':expHtml(q));
   }
-  const sheet=P.list.map((x,k)=>{const aa=P.ans[k];return `<span class="${k===P.i?'cur ':''}${aa===undefined?'':(aa===x.q.a?'ok':'bad')}" onclick="P.i=${k};renderCard()">${k+1}</span>`}).join('');
+  const sheet=P.list.map((x,k)=>{const aa=P.ans[k];return `<span class="${k===P.i?'cur ':''}${aa===undefined?'':(hideAns?'sel':(aa===x.q.a?'ok':'bad'))}" onclick="P.i=${k};renderCard()">${k+1}</span>`}).join('');
   const nOk=Object.entries(P.ans).filter(([k,v])=>v===P.list[k].q.a).length,nA=Object.keys(P.ans).length;
+  const statTxt=hideAns?`已答 ${nA}`:`已答 ${nA}　对 ${nOk}`;
   $('#app').innerHTML=`<div class="card">
-   <div class="row" style="justify-content:space-between"><b>${P.title}　${P.i+1}/${P.list.length}</b><span>已答 ${nA}　对 ${nOk}</span></div>
+   <div class="row" style="justify-content:space-between"><b>${P.title}　${P.i+1}/${P.list.length}</b><span>${statTxt}</span></div>
    <div class="bar"><i style="width:${nA/P.list.length*100}%"></i></div></div>
    <div class="card"><div class="meta"><span class="tag">${q.t==='s'?'单选':'判断'} #${q.n}</span><span class="tag">${esc(q.cat)}</span>${r.wrong?`<span class="tag w">累计错 ${r.wrong} 次</span>`:''}${r.mastered?'<span class="tag k">已掌握</span>':''}</div>
    <div class="stem">${esc(q.q)}</div>${opts}${res}
@@ -222,7 +225,12 @@ function answer(v){
   if(!P.exam)record(P.list[P.i].q,v);
   else updExamBar();
   renderCard();
-  if(ok&&!P.exam&&P.i<P.list.length-1&&S.cfg.autoNext!==false){
+  if(P.exam&&!P.done&&P.i<P.list.length-1){
+    autoNextTimer=setTimeout(()=>{
+      autoNextTimer=null;
+      if(P===cur&&P.exam&&!P.done&&P.i===idx)nav(1);
+    },300);
+  }else if(ok&&!P.exam&&P.i<P.list.length-1&&S.cfg.autoNext!==false){
     const resEl=$('.res');
     if(resEl)resEl.insertAdjacentHTML('beforeend','<div class="kbd">答对，即将进入下一题…</div>');
     autoNextTimer=setTimeout(()=>{
