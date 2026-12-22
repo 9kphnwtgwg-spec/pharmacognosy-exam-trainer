@@ -1,6 +1,6 @@
 # 生药检验 · 错题攻坚台
 
-在线地址：https://9kphnwtgwg-spec.github.io/pharmacognosy-exam-trainer/
+在线地址：https://9kphnwtgwg-spec.github.io/shengyao/
 
 单文件静态网页（`index.html`），支持电脑和手机浏览器。
 
