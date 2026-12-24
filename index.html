@@ -48,6 +48,58 @@ textarea{width:100%;min-height:60px}
 .catrow .rate{width:150px;font-size:12px}
 .timer{font-family:Menlo,monospace;font-weight:700}
 
+
+/* ================= 考试公式专练 ================= */
+.fm-entry{border-left:4px solid #2b5ecb;background:linear-gradient(135deg,#f8faff 0%,#ffffff 100%)}
+.fm-entry-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.fm-badge{background:#eef2ff;color:#1e40af;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.fm-box{background:#f8faff;border:1px solid #e1e7f5;border-radius:12px;padding:14px 12px;margin:10px 0;text-align:center;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fm{display:inline-flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:4px;font-family:"Times New Roman",Georgia,"PingFang SC",serif;font-size:17px;line-height:1.3;color:#1f2430;vertical-align:middle;white-space:nowrap}
+.fm.sm{font-size:14.5px;gap:3px}
+.fm sub,.fm sup{font-size:.7em;line-height:0}
+.fm-frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin:0 2px}
+.fm-num{display:inline-flex;align-items:center;justify-content:center;gap:3px;border-bottom:1.6px solid #1f2430;padding:0 6px 3px;line-height:1.25}
+.fm-den{display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:3px 6px 0;line-height:1.25}
+.fm-frac.sub{margin:0 1px}
+.fm-frac.sub .fm-num{border-bottom-width:1.3px;padding:0 4px 2px;font-size:.9em}
+.fm-frac.sub .fm-den{padding:2px 4px 0;font-size:.9em}
+.fm-txt{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:.82em}
+.fm-circ{display:inline-flex;align-items:center;justify-content:center;border:1.6px solid #e67e22;border-radius:999px;padding:0 5px;min-width:22px;color:#b45309;background:#fff8eb;line-height:1.22;font-weight:700}
+.fm-unit{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;color:#2b5ecb;background:#eef2ff;padding:1px 7px;border-radius:6px;margin-left:6px}
+.fm-slot-wrap{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 2px}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:54px;min-height:32px;padding:2px 8px;border:1.6px dashed #3b6fe0;border-radius:8px;background:#f0f5ff;color:#2b5ecb;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;font-weight:600;cursor:pointer;vertical-align:middle;transition:border-color .15s,background .15s,box-shadow .15s;touch-action:manipulation}
+.slot .fm{font-size:14.5px}
+.slot.active{border-style:solid;border-color:#1d4ed8;background:#e0ebff;box-shadow:0 0 0 3px rgba(59,111,224,.18)}
+.slot.filled{border-style:solid;border-color:#6b8fe8;background:#fff;color:#1f2430}
+.slot.ok{border-style:solid;border-color:#2ea44f;background:#e8f7ee;color:#17602c;pointer-events:none}
+.slot.bad{border-style:solid;border-color:#d93025;background:#ffecec;color:#a31515;pointer-events:none}
+.chips-label{font-size:12.5px;color:#778;margin:8px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{border:1.5px solid #cfd8eb;background:#fff;color:#1f2430;border-radius:10px;padding:7px 13px;font-size:15px;cursor:pointer;min-height:42px;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;box-shadow:0 1px 2px rgba(20,40,90,.05)}
+.chip .fm{font-size:15px}
+.chip:active{background:#eef2ff;border-color:#2b5ecb}
+.chip.used{opacity:.35;pointer-events:none;background:#f1f3f8;border-style:dashed}
+.fm-card{border:1px solid #e6eaf4;border-radius:12px;padding:13px 14px;margin:10px 0;background:#fff}
+.fm-card-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.fm-card-title{font-weight:700;font-size:15px;color:#1a3a8a}
+.fm-card-sub{font-size:12.5px;color:#667;margin-bottom:6px}
+.mask-on .fm-hide{display:inline-flex;align-items:center;background:#dbe5ff;color:transparent !important;border-radius:6px;padding:0 5px;user-select:none;-webkit-user-select:none;transition:background .15s,color .15s}
+.mask-on .fm-hide *{color:transparent !important;border-color:transparent !important;background:transparent !important}
+.mask-on .fm-card{cursor:pointer}
+.mask-on .fm-card.revealed .fm-hide{background:transparent;color:inherit !important}
+.mask-on .fm-card.revealed .fm-hide .fm-circ{color:#b45309 !important;border-color:#e67e22 !important;background:#fff8eb !important}
+.mask-on .fm-card.revealed .fm-hide .fm-num{border-bottom-color:#1f2430 !important}
+.mask-on .fm-card.revealed .fm-hide *{color:inherit !important}
+.mask-tip{font-size:12px;color:#2b5ecb;margin-top:4px;display:none}
+.mask-on .fm-card .mask-tip{display:block}
+.mask-on .fm-card.revealed .mask-tip{color:#2ea44f}
+.fm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.fm-tabs button{border:1px solid #d6dbe8;background:#fff;color:#4b5563;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;min-height:36px;touch-action:manipulation}
+.fm-tabs button.on{background:#1e40af;border-color:#1e40af;color:#fff;font-weight:600}
+.fm-opt-box{display:flex;align-items:center;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fm-opt-box .fm{font-size:15.5px}
+.fm-rev-grid{display:flex;flex-direction:column;gap:4px;margin-top:6px;font-size:14px}
+.fm-note{font-size:13px;color:#6c584c;background:#fff9eb;border-left:3px solid #f59e0b;border-radius:6px;padding:6px 10px;margin-top:6px;line-height:1.55}
 /* ================= 考前寄语弹窗 ================= */
 .egg-btn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500;cursor:pointer;line-height:1.2;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;touch-action:manipulation;margin-left:auto}
 .egg-btn:hover{background:rgba(255,255,255,.24)}
@@ -77,9 +129,14 @@ body.egg-open{overflow:hidden}
   .egg-btn .egg-lbl{display:none}
   .egg-card{padding:26px 20px 20px;border-radius:16px}
   .egg-title{font-size:23px}
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;flex-wrap:nowrap;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#17337c;box-shadow:0 -3px 14px rgba(20,40,90,.22);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  nav::-webkit-scrollbar{display:none}
-  nav button{flex:1 0 auto;min-width:44px;min-height:44px;padding:8px 7px;font-size:13px;line-height:1.2;white-space:nowrap;border-radius:12px}
+  .nav-ext{display:none}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;flex-wrap:nowrap;gap:2px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:#17337c;box-shadow:0 -3px 14px rgba(20,40,90,.22);overflow-x:hidden}
+  nav button{flex:1 1 0;min-width:0;min-height:44px;padding:8px 2px;font-size:12.5px;line-height:1.2;white-space:nowrap;border-radius:10px}
+  .fm{font-size:15.5px}
+  .fm-box{padding:12px 8px}
+  .slot{min-width:46px;min-height:30px;padding:2px 6px;font-size:13px}
+  .chip{padding:7px 11px;min-height:42px;font-size:14px}
+  .fm-opt-box .fm{font-size:14px}
   .wrap{padding:10px 10px 16px}
   .card{padding:14px;margin-bottom:10px;overflow-wrap:anywhere}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -114,8 +171,9 @@ body.egg-open{overflow:hidden}
   button,.opt,.sheet span,summary{touch-action:manipulation}
 }
 @media (max-width:380px){
-  nav{gap:3px;padding-left:4px;padding-right:4px}
-  nav button{font-size:12px;padding:8px 5px}
+  nav{gap:2px;padding-left:3px;padding-right:3px}
+  nav button{font-size:12px;padding:8px 1px}
+  .fm{font-size:14.5px}
   .wrap{padding:8px}
   .card{padding:12px}
   .catrow .rate{font-size:11.5px}
@@ -130,7 +188,7 @@ body.egg-open{overflow:hidden}
 </style></head><body>
 <header><h1>🌿 生药检验 · 错题攻坚台</h1>
 <nav id="nav">
-<button data-v="home" class="on">首页</button><button data-v="wrong">错题本</button><button data-v="browse">题库/背题</button><button data-v="stats">考点分析</button><button data-v="settings">设置/备份</button>
+<button data-v="home" class="on">首页</button><button data-v="formula">公式<span class="nav-ext">专练</span></button><button data-v="wrong">错题<span class="nav-ext">本</span></button><button data-v="browse">题库<span class="nav-ext">/背题</span></button><button data-v="stats"><span class="nav-ext">考点</span>分析</button><button data-v="settings">设置<span class="nav-ext">/备份</span></button>
 </nav><button type="button" class="egg-btn" onclick="showEgg()" aria-label="打开考前寄语" title="考前寄语">✦<span class="egg-lbl"> 寄语</span></button></header>
 <div class="wrap" id="app"></div>
 <div id="eggMask" class="egg-mask hidden" role="dialog" aria-modal="true" aria-labelledby="eggTitle" onclick="if(event.target===this)hideEgg()">
@@ -149,7 +207,7 @@ const BY={};BANK.forEach(q=>BY[q.id]=q);
 const CATS=[...new Set(BANK.map(q=>q.cat))];
 const KEY='shy_trainer_v1';
 const DEF_CFG={need:2,shuffle:false,shuffleQ:true,autoNext:true};
-function normalize(d){d=d&&typeof d==='object'?d:{};return{rec:d.rec&&typeof d.rec==='object'?d.rec:{},notes:d.notes&&typeof d.notes==='object'?d.notes:{},hist:Array.isArray(d.hist)?d.hist:[],cfg:Object.assign({},DEF_CFG,d.cfg||{})}}
+function normalize(d){d=d&&typeof d==='object'?d:{};return{rec:d.rec&&typeof d.rec==='object'?d.rec:{},frec:d.frec&&typeof d.frec==='object'?d.frec:{},notes:d.notes&&typeof d.notes==='object'?d.notes:{},hist:Array.isArray(d.hist)?d.hist:[],cfg:Object.assign({},DEF_CFG,d.cfg||{})}}
 function load(){try{return normalize(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return normalize({})}}
 let S=load();
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
@@ -171,7 +229,7 @@ function record(q,ans){
 /* 视图路由 */
 let view='home';
 document.getElementById('nav').onclick=e=>{const v=e.target.dataset.v;if(v)go(v)};
-function go(v){view=v;clearAutoNext();stopTimer();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));({home,wrong,browse,stats,settings})[v]();scrollTo(0,0)}
+function go(v){view=v;clearAutoNext();stopTimer();FP=null;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));({home,formula,wrong,browse,stats,settings})[v]();scrollTo(0,0)}
 
 function home(){
   const done=BANK.filter(q=>S.rec[q.id]&&S.rec[q.id].done).length,p=pool().length;
@@ -184,6 +242,11 @@ function home(){
    <div class="stat"><b style="color:#2ea44f">${solved}</b><span>已攻克错题</span></div>
    <div class="stat"><b>${last?last.score.toFixed(1):'—'}</b><span>上次模拟考</span></div>
   </div></div>
+  <div class="card fm-entry"><div class="fm-entry-top"><h3>📐 考试公式专练</h3><span class="fm-badge">7 个公式 · ${FQS.length} 题</span></div>
+   <p class="kbd">已练 ${FQS.filter(q=>S.frec[q.id]&&S.frec[q.id].done).length}/${FQS.length} 题 · 待攻克公式错题 <b style="color:${fPool().length?'#d97706':'#2ea44f'}">${fPool().length}</b> 题（点选积木填空 + 选择题 + 速查背诵）</p>
+   <button class="btn" onclick="go('formula');fStart('all')">开始公式刷题</button>
+   <button class="btn g" onclick="go('formula');fStart('pool')" ${fPool().length?'':'disabled'}>公式错题（${fPool().length}）</button>
+   <button class="btn g" onclick="go('formula');fTab='cards';formula()">速查 / 遮盖背诵</button></div>
   <div class="card"><h3>🎯 错题专项攻坚</h3><p class="kbd">只刷错题池，连续答对 ${S.cfg.need} 次才算解决。${S.cfg.autoNext!==false?'答对自动进入下一题，答错看解析。':'每题必看解析。'}</p>
    <button class="btn" onclick="startPractice(pool(),'错题攻坚')" ${p?'':'disabled'}>开始攻坚（${p} 题）</button>
    <button class="btn g" onclick="startPractice(BANK.filter(q=>S.rec[q.id]&&S.rec[q.id].star),'标星题')">刷标星题</button></div>
@@ -290,6 +353,7 @@ function toggleStar(id){R(id).star=!R(id).star;save();renderCard()}
 function toggleMaster(id){const r=R(id);r.mastered=!r.mastered;if(r.mastered)r.inPool=false;save();view==='wrong'?wrong():renderCard()}
 document.addEventListener('keydown',e=>{
   if(isEggOpen()){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();hideEgg()}return}
+  if(FP){if(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;const k=e.key.toUpperCase();if(k==='ARROWRIGHT')fNav(1);else if(k==='ARROWLEFT')fNav(-1);return}
   if(!P||!document.querySelector('.stem')||e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;
   const k=e.key.toUpperCase(),q=P.list[P.i].q;
   if(k==='ARROWRIGHT')nav(1);else if(k==='ARROWLEFT')nav(-1);
@@ -388,6 +452,620 @@ function settings(){
 function exportData(){const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='生药错题备份_'+new Date().toISOString().slice(0,10)+'.json';a.click()}
 function importData(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{S=normalize(JSON.parse(t));save();alert('导入成功');go('home')}catch(e){alert('文件格式错误')}})}
 
+
+
+/* ================= 考试公式专练（独立错题池 S.frec） ================= */
+const fc=s=>`<span class="fm-circ">${s}</span>`;
+const fh=s=>`<span class="fm-hide">${s}</span>`;
+const ff=(n,d,sub)=>`<span class="fm-frac${sub?' sub':''}"><span class="fm-num">${n}</span><span class="fm-den">${d}</span></span>`;
+const fwrap=body=>`<span class="fm">${body}</span>`;
+
+const FORMULAS=[
+  {
+    id:'f1',cat:'滴定含量测定',title:'滴定含量测定（固体）',drugs:'阿司匹林、药用硼砂',unit:'%',
+    measured:['V（消耗滴定液体积）','mₛ（供试品质量）'],
+    html:()=>fwrap(`<i>C</i> = ${ff(`<i>T</i> · <i>F</i> · ${fc('<i>V</i>')}`,fc('<i>m</i><sub>s</sub>'))} × 100%`),
+    maskHtml:()=>fwrap(`<i>C</i> = ${ff(`${fh('<i>T</i> · <i>F</i>')} · ${fh(fc('<i>V</i>'))}`,fh(fc('<i>m</i><sub>s</sub>')))} × ${fh('100%')}`),
+    note:'报告纸画圈项为 V、mₛ（实验现场实测记录值）。',
+    tip:'固体含量测定：分子 T·F·○V，分母 ○mₛ，再 ×100%，单位 %。'
+  },
+  {
+    id:'f2',cat:'滴定含量测定',title:'滴定含量测定（液体）',drugs:'醋酸',unit:'%',
+    measured:['V（消耗滴定液体积）'],
+    html:()=>fwrap(`<i>C</i> = ${ff(`<i>T</i> · <i>F</i> · ${fc('<i>V</i>')}`,'<i>V</i><sub>s</sub>')} × 100%`),
+    maskHtml:()=>fwrap(`<i>C</i> = ${ff(`${fh('<i>T</i> · <i>F</i>')} · ${fh(fc('<i>V</i>'))}`,fh('<i>V</i><sub>s</sub>'))} × ${fh('100%')}`),
+    note:'与阿司匹林公式区别：分母换成供试液体积 Vₛ（报告纸上 Vₛ 未画圈，仅 V 画圈）。',
+    tip:'醋酸是液体：分母用 Vₛ 不用 mₛ，同样 ×100%，单位 %。'
+  },
+  {
+    id:'f3',cat:'滴定标定',title:'氢氧化钠滴定液标定',drugs:'0.1 mol/L 或 0.2 mol/L 氢氧化钠',unit:'mol/L',
+    measured:['m（基准物质量）','V（消耗滴定液体积）'],
+    html:()=>fwrap(`<i>C</i> = ${ff(`${fc('<i>m</i>')} × 10<sup>3</sup>`,`<i>M</i> · ${fc('<i>V</i>')}`)}`),
+    maskHtml:()=>fwrap(`<i>C</i> = ${ff(`${fh(fc('<i>m</i>'))} × ${fh('10<sup>3</sup>')}`,`${fh('<i>M</i>')} · ${fh(fc('<i>V</i>'))}`)}`),
+    note:'结果单位是 mol/L，不乘 100%；分子 ×10³ 是把 mL 换算为 L。报告纸画圈项为 m、V。',
+    tip:'标定 NaOH：分子 ○m×10³，分母 M·○V，单位 mol/L（无 ×100%）。'
+  },
+  {
+    id:'f4',cat:'滴定标定',title:'碘滴定液标定',drugs:'碘（I₂）',unit:'mol/L',
+    measured:['V_Na₂S₂O₃（消耗硫代硫酸钠体积）'],
+    html:()=>fwrap(`<i>C</i> = ${ff(`<i>C</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub> · ${fc('<i>V</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>')}`,'2<i>V</i><sub>I<sub>2</sub></sub>')}`),
+    maskHtml:()=>fwrap(`<i>C</i> = ${ff(`${fh('<i>C</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>')} · ${fh(fc('<i>V</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>'))}`,fh('2<i>V</i><sub>I<sub>2</sub></sub>'))}`),
+    note:'化学计量关系 1 mol I₂ 消耗 2 mol Na₂S₂O₃，所以分母必须有系数 2！报告纸画圈项仅 V_Na₂S₂O₃。',
+    tip:'标碘牢记分母“2V_I₂”，画圈只有硫代硫酸钠的体积。'
+  },
+  {
+    id:'f5',cat:'紫外',title:'紫外分光光度法含量测定',drugs:'维生素 B₁₂、对乙酰氨基酚、烟酸',unit:'%',
+    measured:['A（供试品吸光度）'],
+    html:()=>fwrap(`<i>C</i> = ${ff(`${fc('<i>A</i>')} × 1%`,`<i>E</i> × <span class="fm-txt">供试液浓度(g/100mL)</span> × 10<sup>-6</sup>`)} × 100%`),
+    maskHtml:()=>fwrap(`<i>C</i> = ${ff(`${fh(fc('<i>A</i>'))} × ${fh('1%')}`,`${fh('<i>E</i>')} × <span class="fm-txt">供试液浓度(g/100mL)</span> × ${fh('10<sup>-6</sup>')}`)} × ${fh('100%')}`),
+    note:'按本班实验报告纸面原样保留 ×10⁻⁶；温馨提示：实际做计算时若供试液浓度已为 g/100mL 通常直接除以 E×浓度（μg/mL 才涉及 10⁻⁶ 换算），答题请以老师纸面要求为准。',
+    tip:'紫外分子 ○A×1%，分母 E×供试液浓度(g/100mL)×10⁻⁶，末尾 ×100%。'
+  },
+  {
+    id:'f6',cat:'旋光度法',title:'果糖含量测定',drugs:'果糖',unit:'%',
+    measured:['α（旋光度读数）'],
+    html:()=>fwrap(`<i>C</i> = ${ff(`${ff(`${fc('<i>α</i>')}`,'<i>L</i>',true)} × 1.124`,'<span class="fm-txt">供试液浓度(g/100mL)</span>')} × 100%`),
+    maskHtml:()=>fwrap(`<i>C</i> = ${ff(`${fh(ff(fc('<i>α</i>'),'<i>L</i>',true))} × ${fh('1.124')}`,'<span class="fm-txt">供试液浓度(g/100mL)</span>')} × ${fh('100%')}`),
+    note:'注意与葡萄糖区分：果糖常数是 1.124，葡萄糖（红笔订正）是 2.0852！报告纸画圈项为 α。',
+    tip:'果糖旋光常数：1.124（分子是 ○α/L，不是 α×L）。'
+  },
+  {
+    id:'f7',cat:'旋光度法',title:'葡萄糖含量测定（红笔订正）',drugs:'葡萄糖',unit:'%',
+    measured:['α（旋光度读数）'],
+    html:()=>fwrap(`<i>C</i> = ${ff(`${ff(`${fc('<i>α</i>')}`,'<i>L</i>',true)} × 2.0852`,'<span class="fm-txt">供试液浓度(g/100mL)</span>')} × 100%`),
+    maskHtml:()=>fwrap(`<i>C</i> = ${ff(`${fh(ff(fc('<i>α</i>'),'<i>L</i>',true))} × ${fh('2.0852')}`,'<span class="fm-txt">供试液浓度(g/100mL)</span>')} × ${fh('100%')}`),
+    note:'报告纸上原本误抄 1.124，已被红笔划掉并订正为 2.0852！这是超高频必考点。',
+    tip:'葡萄糖红笔订正：2.0852（别再写成 1.124！）。'
+  }
+];
+const FBY={};FORMULAS.forEach(f=>FBY[f.id]=f);
+
+/* 公式题库：28 题（12 道点选积木填空 + 16 道选择题） */
+const FQS=[
+  /* === ① 点选积木填空（12 题） === */
+  {
+    id:'fq1',kind:'fill',fid:'f1',tag:'积木填空',
+    stem:'补全【阿司匹林、药用硼砂】滴定含量测定公式：',
+    tpl:s=>fwrap(`<i>C</i> = ${ff(`<i>T</i> · <i>F</i> · ${s(0)}`,s(1))} × ${s(2)}`),
+    ans:['v_c','ms_c','p100'],
+    bank:{
+      v_c:`${fc('<i>V</i>')}`,ms_c:`${fc('<i>m</i><sub>s</sub>')}`,p100:'100%',
+      vs:'<i>V</i><sub>s</sub>',ten3:'10<sup>3</sup>',m_c:`${fc('<i>m</i>')}`
+    },
+    exp:'阿司匹林、药用硼砂为固体供试品，用滴定度 T 与滴定液浓度校正因子 F 计算：分子 T·F·○V，分母 ○mₛ，最后乘 100% 得到百分含量（%）。',
+    trap:'别把固体分母 ○mₛ 错填成醋酸的 Vₛ，也别把 ×100% 漏掉或换成 ×10³。'
+  },
+  {
+    id:'fq2',kind:'fill',fid:'f2',tag:'积木填空',
+    stem:'补全【醋酸】滴定含量测定公式：',
+    tpl:s=>fwrap(`<i>C</i> = ${ff(s(0),s(1))} × 100%`),
+    ans:['tfv','vs'],
+    bank:{
+      tfv:`<i>T</i> · <i>F</i> · ${fc('<i>V</i>')}`,vs:'<i>V</i><sub>s</sub>',
+      ms_c:`${fc('<i>m</i><sub>s</sub>')}`,m103:`${fc('<i>m</i>')} × 10<sup>3</sup>`,mv:`<i>M</i> · ${fc('<i>V</i>')}`
+    },
+    exp:'醋酸是液体供试品，直接量取体积 Vₛ（不称重 mₛ），所以分子仍为 T·F·○V，分母改为 Vₛ。',
+    trap:'易混淆阿司匹林（分母 mₛ）与醋酸（分母 Vₛ），液体量体积用 Vₛ！'
+  },
+  {
+    id:'fq3',kind:'fill',fid:'f3',tag:'积木填空',
+    stem:'补全【0.1 mol/L 或 0.2 mol/L 氢氧化钠】标定公式及单位：',
+    tpl:s=>fwrap(`<i>C</i> = ${ff(s(0),s(1))} <span class="fm-txt">，单位：</span>${s(2)}`),
+    ans:['m103','mv','moll'],
+    bank:{
+      m103:`${fc('<i>m</i>')} × 10<sup>3</sup>`,mv:`<i>M</i> · ${fc('<i>V</i>')}`,moll:'mol/L',
+      ms_c:`${fc('<i>m</i><sub>s</sub>')}`,pct:'%',tfv:`<i>T</i> · <i>F</i> · ${fc('<i>V</i>')}`,m_only:`${fc('<i>m</i>')}`
+    },
+    exp:'标定氢氧化钠浓度公式为 C = (○m × 10³) / (M · ○V)，单位为 mol/L。×10³ 来自滴定体积 mL→L 的单位换算。',
+    trap:'常漏掉分子 ×10³，或习惯性把单位写成 %。'
+  },
+  {
+    id:'fq4',kind:'fill',fid:'f4',tag:'积木填空',
+    stem:'补全【碘】滴定液标定公式及单位：',
+    tpl:s=>fwrap(`<i>C</i> = ${ff(s(0),s(1))} <span class="fm-txt">，单位：</span>${s(2)}`),
+    ans:['cv_na','v2_i2','moll'],
+    bank:{
+      cv_na:`<i>C</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub> · ${fc('<i>V</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>')}`,
+      v2_i2:'2<i>V</i><sub>I<sub>2</sub></sub>',moll:'mol/L',
+      v_i2:'<i>V</i><sub>I<sub>2</sub></sub>',pct:'%',mv:`<i>M</i> · ${fc('<i>V</i>')}`
+    },
+    exp:'I₂ + 2Na₂S₂O₃ → 2NaI + Na₂S₄O₆，1 mol 碘消耗 2 mol 硫代硫酸钠，所以分母必须是 2V_I₂，单位 mol/L。',
+    trap:'最大陷阱是漏掉分母系数 “2”！'
+  },
+  {
+    id:'fq5',kind:'fill',fid:'f5',tag:'积木填空',
+    stem:'补全【紫外】（维生素 B₁₂、对乙酰氨基酚、烟酸）含量公式（按报告纸原样）：',
+    tpl:s=>fwrap(`<i>C</i> = ${ff(s(0),`${s(1)} × <span class="fm-txt">供试液浓度(g/100mL)</span> × ${s(2)}`)} × 100%`),
+    ans:['a1p','e','e6'],
+    bank:{
+      a1p:`${fc('<i>A</i>')} × 1%`,e:'<i>E</i>',e6:'10<sup>-6</sup>',
+      ten3:'10<sup>3</sup>',a_only:`${fc('<i>A</i>')}`,al:`${fc('<i>α</i>')} / <i>L</i>`
+    },
+    exp:'报告纸原式为 C = (○A × 1%) / (E × 供试液浓度(g/100mL) × 10⁻⁶) × 100%。（提示：实际换算中 g/100mL 通常不再乘 10⁻⁶，考试请以老师报告纸标准为准。）',
+    trap:'注意分子是 ○A × 1%，分母指数按报告纸是 10⁻⁶（不是 10³）。'
+  },
+  {
+    id:'fq6',kind:'fill',fid:'f6',tag:'积木填空',
+    stem:'补全【果糖】旋光度法含量测定公式：',
+    tpl:s=>fwrap(`<i>C</i> = ${ff(`${s(0)} × ${s(1)}`,'<span class="fm-txt">供试液浓度(g/100mL)</span>')} × 100%`),
+    ans:['al','c1124'],
+    bank:{
+      al:ff(fc('<i>α</i>'),'<i>L</i>',true),c1124:'1.124',c20852:'2.0852',
+      atimesl:`${fc('<i>α</i>')} × <i>L</i>`,la:ff('<i>L</i>',fc('<i>α</i>'),true)
+    },
+    exp:'果糖旋光度法含量公式：分子先写 (○α / L) 再乘果糖换算系数 1.124，除以供试液浓度(g/100mL)，再 ×100%。',
+    trap:'别与葡萄糖订正常数 2.0852 搞反，也别把 α/L 写成 α×L 或 L/α！'
+  },
+  {
+    id:'fq7',kind:'fill',fid:'f7',tag:'积木填空',
+    stem:'补全【葡萄糖】旋光度法含量测定公式（红笔订正版）：',
+    tpl:s=>fwrap(`<i>C</i> = ${ff(`${s(0)} × ${s(1)}`,'<span class="fm-txt">供试液浓度(g/100mL)</span>')} × 100%`),
+    ans:['al','c20852'],
+    bank:{
+      al:ff(fc('<i>α</i>'),'<i>L</i>',true),c20852:'2.0852',c1124:'1.124',
+      atimesl:`${fc('<i>α</i>')} × <i>L</i>`,la:ff('<i>L</i>',fc('<i>α</i>'),true)
+    },
+    exp:'葡萄糖报告纸上用红笔把原来的 1.124 划掉订正为 2.0852！分子是 (○α / L) × 2.0852。',
+    trap:'千万不要再选 1.124，那是果糖的常数！'
+  },
+  {
+    id:'fq8',kind:'fill',fid:'f1',tag:'积木填空·易混',
+    stem:'对比阿司匹林与醋酸：分别填入两式分母。',
+    tpl:s=>fwrap(`<span class="fm-txt">阿司匹林：</span>${ff('<i>T·F·V</i>',s(0))}　<span class="fm-txt">醋酸：</span>${ff('<i>T·F·V</i>',s(1))}`),
+    ans:['ms_c','vs'],
+    bank:{
+      ms_c:`${fc('<i>m</i><sub>s</sub>')}`,vs:'<i>V</i><sub>s</sub>',
+      mv:`<i>M</i>·${fc('<i>V</i>')}`,v2:'2<i>V</i><sub>I<sub>2</sub></sub>',conc:'<span class="fm-txt">供试液浓度</span>'
+    },
+    exp:'阿司匹林/硼砂称质量，分母是画圈的 ○mₛ；醋酸量体积，分母是 Vₛ。',
+    trap:'两式分子完全相同（T·F·○V），唯一差别就在分母是质量 mₛ 还是体积 Vₛ。'
+  },
+  {
+    id:'fq9',kind:'fill',fid:'f3',tag:'积木填空·易混',
+    stem:'【氢氧化钠标定】关键常数与分母项拼装：',
+    tpl:s=>fwrap(`<i>C</i> = ${ff(`${fc('<i>m</i>')} × ${s(0)}`,`${s(1)} · ${fc('<i>V</i>')}`)}`),
+    ans:['ten3','M'],
+    bank:{
+      ten3:'10<sup>3</sup>',M:'<i>M</i>',e6:'10<sup>-6</sup>',p100:'100%',T:'<i>T</i>',two:'2'
+    },
+    exp:'NaOH 标定分子乘 10³（mL→L），分母乘基准物质的摩尔质量 M。',
+    trap:'不要把摩尔质量 M 误填成滴定度 T，也不要漏掉 10³。'
+  },
+  {
+    id:'fq10',kind:'fill',fid:'f4',tag:'积木填空·易混',
+    stem:'【碘标定】补全分母系数与被测液体积：',
+    tpl:s=>fwrap(`<i>C</i> = ${ff(`<i>C</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub> · ${fc('<i>V</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>')}`,`${s(0)} · ${s(1)}`)}`),
+    ans:['two','vi2'],
+    bank:{
+      two:'2',vi2:'<i>V</i><sub>I<sub>2</sub></sub>',one:'1',vna:`${fc('<i>V</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>')}`,vs:'<i>V</i><sub>s</sub>',M:'<i>M</i>'
+    },
+    exp:'分母固定为 2 · V_I₂，分子是已知浓度的硫代硫酸钠（C·○V）。',
+    trap:'别把系数 2 放到分子上，也别把分母写成 V_s。'
+  },
+  {
+    id:'fq11',kind:'fill',fid:'f7',tag:'积木填空·对比',
+    stem:'【旋光度常数大比拼】把两个常数放对位置：',
+    tpl:s=>fwrap(`<span class="fm-txt">果糖 ×</span>${s(0)}　<span class="fm-txt">葡萄糖 ×</span>${s(1)}`),
+    ans:['c1124','c20852'],
+    bank:{
+      c1124:'1.124',c20852:'2.0852',ten3:'10<sup>3</sup>',e6:'10<sup>-6</sup>',p1:'1%'
+    },
+    exp:'果糖用 1.124，葡萄糖（红笔订正）用 2.0852。',
+    trap:'果糖数字小（1.124），葡萄糖数字大（2.0852）。口诀：果一葡二！'
+  },
+  {
+    id:'fq12',kind:'fill',fid:'f5',tag:'积木填空·完整',
+    stem:'【紫外含量测定】补全分子、分母指数与末尾乘项（按报告纸）：',
+    tpl:s=>fwrap(`<i>C</i> = ${ff(`${s(0)} × 1%`,`<i>E</i> × <span class="fm-txt">供试液浓度</span> × ${s(1)}`)} × ${s(2)}`),
+    ans:['a_c','e6','p100'],
+    bank:{
+      a_c:`${fc('<i>A</i>')}`,e6:'10<sup>-6</sup>',p100:'100%',
+      al_c:`${fc('<i>α</i>')}`,ten3:'10<sup>3</sup>',p1:'1%'
+    },
+    exp:'紫外分子用吸光度 ○A（不是旋光度 ○α！），分母指数按报告纸为 10⁻⁶，末尾 ×100%。',
+    trap:'最易把紫外吸光度 A 和旋光度 α 搞混。'
+  },
+
+  /* === ② 药品/项目匹配公式与单位选择（7 题） === */
+  {
+    id:'fq13',kind:'mc',fid:'f1',tag:'药品配公式',
+    stem:'测定【阿司匹林、药用硼砂】含量时，应使用哪个公式？',
+    opts:[
+      fwrap(`<i>C</i> = ${ff(`<i>T·F·</i>${fc('<i>V</i>')}`,fc('<i>m</i><sub>s</sub>'))} × 100%`),
+      fwrap(`<i>C</i> = ${ff(`<i>T·F·</i>${fc('<i>V</i>')}`,'<i>V</i><sub>s</sub>')} × 100%`),
+      fwrap(`<i>C</i> = ${ff(`${fc('<i>m</i>')}×10<sup>3</sup>`,`<i>M·</i>${fc('<i>V</i>')}`)}`),
+      fwrap(`<i>C</i> = ${ff(`${fc('<i>A</i>')}×1%`,'<i>E</i>×<span class="fm-txt">供试液浓度</span>×10<sup>-6</sup>')} × 100%`)
+    ],
+    ans:0,
+    exp:'阿司匹林、药用硼砂均为滴定含量测定（固体），分母为 ○mₛ，结果乘 100%。',
+    trap:'选项 B 是醋酸（液体），选项 C 是氢氧化钠标定，选项 D 是紫外法。'
+  },
+  {
+    id:'fq14',kind:'mc',fid:'f2',tag:'药品配公式',
+    stem:'测定【醋酸】含量时，应使用哪个公式？',
+    opts:[
+      fwrap(`<i>C</i> = ${ff(`<i>T·F·</i>${fc('<i>V</i>')}`,'<i>V</i><sub>s</sub>')} × 100%`),
+      fwrap(`<i>C</i> = ${ff(`<i>T·F·</i>${fc('<i>V</i>')}`,fc('<i>m</i><sub>s</sub>'))} × 100%`),
+      fwrap(`<i>C</i> = ${ff(`<i>C</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>·${fc('<i>V</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>')}`,'2<i>V</i><sub>I<sub>2</sub></sub>')}`),
+      fwrap(`<i>C</i> = ${ff(`${fc('<i>m</i>')}×10<sup>3</sup>`,`<i>M·</i>${fc('<i>V</i>')}`)}`)
+    ],
+    ans:0,
+    exp:'醋酸用滴定含量测定（液体），分母为供试液体积 Vₛ，再 ×100%。',
+    trap:'不要误选分母为 ○mₛ 的阿司匹林公式。'
+  },
+  {
+    id:'fq15',kind:'mc',fid:'f3',tag:'药品配公式',
+    stem:'标定【0.1 mol/L 或 0.2 mol/L 氢氧化钠】滴定液时，应使用哪个公式？',
+    opts:[
+      fwrap(`<i>C</i> = ${ff(`${fc('<i>m</i>')}×10<sup>3</sup>`,`<i>M·</i>${fc('<i>V</i>')}`)}`),
+      fwrap(`<i>C</i> = ${ff(`<i>T·F·</i>${fc('<i>V</i>')}`,fc('<i>m</i><sub>s</sub>'))} × 100%`),
+      fwrap(`<i>C</i> = ${ff(`<i>C</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>·${fc('<i>V</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>')}`,'2<i>V</i><sub>I<sub>2</sub></sub>')}`),
+      fwrap(`<i>C</i> = ${ff(`${fc('<i>m</i>')}`,`<i>M·</i>${fc('<i>V</i>')}`)} × 100%`)
+    ],
+    ans:0,
+    exp:'基准物法标定 NaOH：C = (○m × 10³) / (M · ○V)，单位 mol/L。',
+    trap:'选项 D 漏了 10³ 还误加 ×100%，是典型伪公式。'
+  },
+  {
+    id:'fq16',kind:'mc',fid:'f4',tag:'药品配公式',
+    stem:'标定【碘】滴定液时，应使用哪个公式？',
+    opts:[
+      fwrap(`<i>C</i> = ${ff(`<i>C</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>·${fc('<i>V</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>')}`,'2<i>V</i><sub>I<sub>2</sub></sub>')}`),
+      fwrap(`<i>C</i> = ${ff(`<i>C</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>·${fc('<i>V</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>')}`,'<i>V</i><sub>I<sub>2</sub></sub>')}`),
+      fwrap(`<i>C</i> = ${ff(`${fc('<i>m</i>')}×10<sup>3</sup>`,`<i>M·</i>${fc('<i>V</i>')}`)}`),
+      fwrap(`<i>C</i> = ${ff(`2<i>C</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>·${fc('<i>V</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>')}`,'<i>V</i><sub>I<sub>2</sub></sub>')}`)
+    ],
+    ans:0,
+    exp:'用硫代硫酸钠标定碘时，化学计量比 1:2，分母必须带系数 2：2V_I₂。',
+    trap:'选项 B 漏了 2，选项 D 把 2 错放到分子上。'
+  },
+  {
+    id:'fq17',kind:'mc',fid:'f5',tag:'药品配公式',
+    stem:'【维生素 B₁₂、对乙酰氨基酚、烟酸】属于哪一类公式的测定项目？',
+    opts:[
+      '紫外分光光度法（单位 %）',
+      '滴定含量测定（单位 %）',
+      '滴定液标定（单位 mol/L）',
+      '旋光度法（单位 %）'
+    ],
+    ans:0,
+    exp:'实验报告第 3 项明确标注：紫外对应维生素 B₁₂、对乙酰氨基酚、烟酸，单位 %。',
+    trap:'别和滴定含量测定（阿司匹林、药用硼砂、醋酸）混在一起。'
+  },
+  {
+    id:'fq18',kind:'mc',fid:'f7',tag:'药品配公式',
+    stem:'测定【葡萄糖】含量时，正确的计算公式是？',
+    opts:[
+      fwrap(`<i>C</i> = ${ff(`${ff(fc('<i>α</i>'),'<i>L</i>',true)}×2.0852`,'<span class="fm-txt">供试液浓度</span>')} × 100%`),
+      fwrap(`<i>C</i> = ${ff(`${ff(fc('<i>α</i>'),'<i>L</i>',true)}×1.124`,'<span class="fm-txt">供试液浓度</span>')} × 100%`),
+      fwrap(`<i>C</i> = ${ff(`${fc('<i>α</i>')}×<i>L</i>×2.0852`,'<span class="fm-txt">供试液浓度</span>')} × 100%`),
+      fwrap(`<i>C</i> = ${ff(`${fc('<i>A</i>')}×1%`,'<i>E</i>×<span class="fm-txt">供试液浓度</span>×10<sup>-6</sup>')} × 100%`)
+    ],
+    ans:0,
+    exp:'葡萄糖用红笔订正为 2.0852，分子为 (○α / L) × 2.0852。',
+    trap:'选项 B 是果糖的常数 1.124；选项 C 错写成 α×L。'
+  },
+  {
+    id:'fq19',kind:'mc',fid:'f3',tag:'单位辨析',
+    stem:'这 7 个考试公式中，哪些计算结果的单位是 mol/L？（其余均为 %）',
+    opts:[
+      '氢氧化钠标定、碘标定',
+      '阿司匹林、药用硼砂、醋酸',
+      '维生素 B₁₂、对乙酰氨基酚、烟酸',
+      '果糖、葡萄糖'
+    ],
+    ans:0,
+    exp:'只有“滴定标定”类（0.1/0.2 mol/L 氢氧化钠、碘）结果是浓度 mol/L；含量测定、紫外、旋光度法结果均为百分含量 %。',
+    trap:'记住“标定看 mol/L，含量测定全看 %”。'
+  },
+
+  /* === ③ 公式找茬/避坑选择（5 题） === */
+  {
+    id:'fq20',kind:'mc',fid:'f7',tag:'公式找茬',
+    stem:'以下【葡萄糖】公式被红笔划掉改正了，原错处是什么？',
+    opts:[
+      '常数 1.124 写错了，应改为 2.0852',
+      '分子 α/L 写反了，应改为 L/α',
+      '末尾 ×100% 应改为 ×10³',
+      '单位 % 应改为 mol/L'
+    ],
+    ans:0,
+    exp:'报告纸第 5 题原本照抄第 4 题果糖的 1.124，红笔划掉订正为 2.0852。',
+    trap:'考试时果糖和葡萄糖放一起最容易抄串常数！'
+  },
+  {
+    id:'fq21',kind:'mc',fid:'f4',tag:'公式找茬',
+    stem:'某同学写出碘标定公式 C = (C_Na₂S₂O₃ · V_Na₂S₂O₃) / V_I₂，错在哪里？',
+    opts:[
+      '分母漏了系数 2（应为 2V_I₂）',
+      '分子漏了 ×10³',
+      '末尾漏了 ×100%',
+      '分母应该换成 mₛ'
+    ],
+    ans:0,
+    exp:'碘与硫代硫酸钠按 1:2 反应，必须除以 2，即分母为 2V_I₂；因为分子分母都有体积 mL 相互抵消，不需要 ×10³。',
+    trap:'对比记忆：NaOH 标定（质量/体积）要 ×10³；碘标定（体积/体积）不乘 10³，但分母要有 2！'
+  },
+  {
+    id:'fq22',kind:'mc',fid:'f3',tag:'公式找茬',
+    stem:'关于【氢氧化钠标定】公式，下列错误说法是？',
+    opts:[
+      '算完之后末尾还要再乘 100%',
+      '分子中的 m 需要乘 10³',
+      '分母是 M · V',
+      '结果单位是 mol/L'
+    ],
+    ans:0,
+    exp:'氢氧化钠标定求的是物质的量浓度（mol/L），不需要乘 100%！',
+    trap:'只有百分含量测定（%）末尾才乘 100%。'
+  },
+  {
+    id:'fq23',kind:'mc',fid:'f2',tag:'公式找茬',
+    stem:'某同学套用公式 C = (T·F·V) / mₛ × 100% 计算【醋酸】含量，错在哪里？',
+    opts:[
+      '醋酸的分母应为供试液体积 Vₛ，不是 mₛ',
+      '分子应改成 m × 10³',
+      '末尾不应乘 100%',
+      '醋酸应使用旋光度常数 1.124'
+    ],
+    ans:0,
+    exp:'阿司匹林、药用硼砂用 mₛ；醋酸是液体，分母用的是 Vₛ。',
+    trap:'两式长得几乎一样，盯住分母 mₛ vs Vₛ！'
+  },
+  {
+    id:'fq24',kind:'mc',fid:'f6',tag:'公式找茬',
+    stem:'某同学将旋光度法分子写成 (α × L) × 1.124，这错在哪里？',
+    opts:[
+      '应为旋光度除以液层厚度 (α / L)，不是相乘',
+      '常数 1.124 必须改成 1%',
+      '供试液浓度应放在分子上',
+      '末尾应改为 ×10⁻⁶'
+    ],
+    ans:0,
+    exp:'比旋度与 α/L 成正比（光程越长旋光角越大，需除以 L 归一化），所以必须是 α/L。',
+    trap:'牢记“α 在上、L 在下”。'
+  },
+
+  /* === ④ 画圈“实验实测值”辨识选择（4 题） === */
+  {
+    id:'fq25',kind:'mc',fid:'f1',tag:'画圈实测值',
+    stem:'在报告纸的【滴定含量测定】两式中，画圈标注（实验现场实测）的符号分别是？',
+    opts:[
+      '阿司匹林/硼砂：V、mₛ；醋酸：仅 V',
+      '阿司匹林/硼砂：T、F；醋酸：T、F',
+      '两式都只圈了 V',
+      '阿司匹林/硼砂：仅 mₛ；醋酸：仅 Vₛ'
+    ],
+    ans:0,
+    exp:'阿司匹林/硼砂画了圆圈的是 V 和 mₛ；醋酸只画了 V（Vₛ 未画圈）。',
+    trap:'T 和 F 是已知常数/校正因子，不是画圈实测项。'
+  },
+  {
+    id:'fq26',kind:'mc',fid:'f3',tag:'画圈实测值',
+    stem:'在【氢氧化钠标定】公式中，报告纸画圈标注的两个符号是？',
+    opts:[
+      'm 和 V',
+      'M 和 V',
+      'm 和 M',
+      'm 和 10³'
+    ],
+    ans:0,
+    exp:'M 是基准物摩尔质量（查表常数），m（称量质量）和 V（滴定体积）是画圈的实测值。',
+    trap:'别把大写 M（摩尔质量）和小写 m（实测质量）看混！'
+  },
+  {
+    id:'fq27',kind:'mc',fid:'f4',tag:'画圈实测值',
+    stem:'在【碘标定】公式中，报告纸画圈标注的符号是？',
+    opts:[
+      'V_Na₂S₂O₃（消耗硫代硫酸钠体积）',
+      'C_Na₂S₂O₃（硫代硫酸钠浓度）',
+      'V_I₂（碘液体积）',
+      '2（化学计量系数）'
+    ],
+    ans:0,
+    exp:'碘标定报告纸上只圈了 V_Na₂S₂O₃，因为 C_Na₂S₂O₃ 与移取的 V_I₂ 为已知量。',
+    trap:'仔细看圆圈位置：只有分子右边的 V_Na₂S₂O₃ 被圈起来了。'
+  },
+  {
+    id:'fq28',kind:'mc',fid:'f5',tag:'画圈实测值',
+    stem:'在【紫外】和【果糖/葡萄糖旋光度】公式中，画圈标注的实测符号分别是？',
+    opts:[
+      '紫外：A；旋光度：α',
+      '紫外：E；旋光度：L',
+      '紫外：A；旋光度：1.124 / 2.0852',
+      '紫外：供试液浓度；旋光度：供试液浓度'
+    ],
+    ans:0,
+    exp:'紫外画圈的是吸光度 A；果糖、葡萄糖旋光度公式画圈的都是旋光度读数 α。',
+    trap:'E 是吸收系数，L 是旋光管长度，1.124/2.0852 是常数，都不画圈。'
+  }
+];
+const FQBY={};FQS.forEach(q=>FQBY[q.id]=q);
+
+function FR(id){return S.frec[id]||(S.frec[id]={done:0,wrong:0,streak:0,inPool:false})}
+function fPool(){return FQS.filter(q=>{const r=S.frec[q.id];return r&&r.inPool})}
+function fRecord(q,ok){
+  const r=FR(q.id);
+  r.done++;r.last=Date.now();
+  if(ok){r.streak++;if(r.inPool&&r.streak>=S.cfg.need){r.inPool=false;r.solvedAt=Date.now()}}
+  else{r.wrong++;r.streak=0;r.inPool=true}
+  save();return ok;
+}
+
+let fTab='train',FP=null,fMask=false;
+function formula(){
+  FP=null;
+  const done=FQS.filter(q=>S.frec[q.id]&&S.frec[q.id].done).length;
+  const fp=fPool().length;
+  const fillN=FQS.filter(q=>q.kind==='fill').length;
+  const mcN=FQS.filter(q=>q.kind==='mc').length;
+  let body='';
+  if(fTab==='cards'){
+    body=`<div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div><b>7 个考试公式速查</b><div class="kbd">橙色圆圈 = 报告纸画圈的实验实测值；开启遮盖后点卡片可翻开核对。</div></div>
+        <button class="btn ${fMask?'':'g'} s" onclick="fMask=!fMask;formula()">${fMask?'👁 全部显示':'🙈 遮盖关键项背诵'}</button>
+      </div>
+      <div class="${fMask?'mask-on':''}">
+        ${FORMULAS.map((f,idx)=>`<div class="fm-card" onclick="if(fMask)this.classList.toggle('revealed')">
+          <div class="fm-card-head"><span class="fm-card-title">${idx+1}. ${esc(f.title)}</span><span class="fm-unit">单位：${esc(f.unit)}</span></div>
+          <div class="fm-card-sub">${esc(f.cat)} · 适用：${esc(f.drugs)}</div>
+          <div class="fm-box">${fMask?f.maskHtml():f.html()}</div>
+          <div class="mask-tip">点击卡片显示 / 隐藏答案</div>
+          <div style="font-size:13px;color:#4b5563;margin-top:6px"><b>口诀：</b>${esc(f.tip)}</div>
+          <div class="fm-note">${esc(f.note)}</div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }else{
+    const errList=fPool();
+    body=`<div class="card">
+      <div class="grid">
+        <div class="stat"><b>${FORMULAS.length}</b><span>核心公式</span></div>
+        <div class="stat"><b>${done}/${FQS.length}</b><span>已练公式题</span></div>
+        <div class="stat"><b style="color:${fp?'#d97706':'#2ea44f'}">${fp}</b><span>待攻克错题</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>选择公式练习模式</h3>
+      <p class="kbd">点选积木拼公式（零输入负担）+ 选择题（药品配公式/单位、公式找茬、画圈实测值）。公式错题独立保存，连续答对 ${S.cfg.need} 次自动移出。</p>
+      <div style="margin-top:8px">
+        <button class="btn" onclick="fStart('all')">全部混合刷题（${FQS.length} 题）</button>
+        <button class="btn g" onclick="fStart('fill')">只刷积木填空（${fillN} 题）</button>
+        <button class="btn g" onclick="fStart('mc')">只刷选择题（${mcN} 题）</button>
+        <button class="btn r" onclick="fStart('pool')" ${fp?'':'disabled'}>攻克公式错题（${fp} 题）</button>
+      </div>
+    </div>
+    ${errList.length?`<div class="card list"><h3>当前公式错题池（${errList.length}）</h3>${errList.map(q=>{const r=S.frec[q.id];return `<div class="item"><div class="meta"><span class="tag">${esc(q.tag)}</span><span class="tag w">错 ${r.wrong} 次</span><span class="tag w">连对 ${r.streak}/${S.cfg.need}</span></div><div style="font-size:14.5px">${esc(q.stem)}</div></div>`}).join('')}</div>`:''}`;
+  }
+  $('#app').innerHTML=`<div class="fm-tabs">
+    <button class="${fTab==='train'?'on':''}" onclick="fTab='train';formula()">公式刷题</button>
+    <button class="${fTab==='cards'?'on':''}" onclick="fTab='cards';formula()">速查 / 遮盖背诵</button>
+  </div>${body}`;
+}
+
+function fStart(mode){
+  let list=[];
+  if(mode==='fill')list=FQS.filter(q=>q.kind==='fill');
+  else if(mode==='mc')list=FQS.filter(q=>q.kind==='mc');
+  else if(mode==='pool')list=fPool();
+  else list=FQS.slice();
+  if(!list.length){alert('这里暂时没有题目');return}
+  if(S.cfg.shuffleQ!==false)list=shuffle(list);
+  const title={all:'公式混合专练',fill:'积木拼公式',mc:'公式选择题',pool:'公式错题攻坚'}[mode]||'公式专练';
+  FP={
+    title,i:0,
+    list:list.map(q=>{
+      if(q.kind==='fill'){
+        return {q,chips:shuffle(Object.keys(q.bank)),slots:Array(q.ans.length).fill(null),active:0,done:false,ok:false};
+      }
+      return {q,ord:shuffle(q.opts.map((_,k)=>k)),pick:null,done:false,ok:false};
+    })
+  };
+  fRender();
+  scrollTo(0,0);
+}
+
+function fRender(){
+  const it=FP.list[FP.i],q=it.q,r=FR(q.id),ref=FBY[q.fid];
+  const nDone=FP.list.filter(x=>x.done).length;
+  const nOk=FP.list.filter(x=>x.done&&x.ok).length;
+  let body='';
+  if(q.kind==='fill'){
+    const usedSet=new Set(it.slots.filter(Boolean));
+    const slotHtml=idx=>{
+      const val=it.slots[idx];
+      let cls='slot';
+      if(it.done)cls+=' '+(val===q.ans[idx]?'ok':'bad');
+      else{if(val)cls+=' filled';if(idx===it.active)cls+=' active'}
+      const txt=val?q.bank[val]:`空${idx+1}`;
+      return `<button type="button" class="${cls}" onclick="fSlotClick(${idx})">${txt}</button>`;
+    };
+    body=`<div class="fm-box">${q.tpl(slotHtml)}</div>
+      ${it.done?'':`<div class="chips-label">点击下方积木填入当前高亮空位（点已填空位可退回）：</div>
+      <div class="chips">${it.chips.map(cid=>`<button type="button" class="chip${usedSet.has(cid)?' used':''}" onclick="fChipClick('${cid}')">${q.bank[cid]}</button>`).join('')}</div>
+      <div class="row"><button class="btn" onclick="fCheckFill()" ${it.slots.every(Boolean)?'':'disabled'}>提交核对</button><button class="btn g s" onclick="fClearFill()">清空重填</button></div>`}`;
+  }else{
+    body=it.ord.map((origIdx,pos)=>{
+      const L='ABCD'[pos];
+      let c='opt';
+      if(it.done){c+=' lock';if(origIdx===q.ans)c+=' right';else if(pos===it.pick)c+=' wrong'}
+      return `<div class="${c}" onclick="fPickMC(${pos})"><div class="fm-opt-box"><b>${L}.</b><span>${q.opts[origIdx]}</span></div></div>`;
+    }).join('');
+  }
+  let res='';
+  if(it.done){
+    res=`<div class="res ${it.ok?'ok':'bad'}">${it.ok?'✓ 回答正确':'✗ 回答错误'}${r.inPool?`　<span class="tag w">公式错题池 · 连对 ${r.streak}/${S.cfg.need}</span>`:(r.solvedAt?'　<span class="tag k">已攻克</span>':'')}</div>
+      <div class="exp">
+        <h4>📐 标准公式（${esc(ref.title)} · 单位 ${esc(ref.unit)}）</h4>
+        <div class="fm-box" style="margin:6px 0">${ref.html()}</div>
+        <h4>💡 解析</h4><div>${esc(q.exp)}</div>
+        <h4>⚠️ 易错陷阱</h4><div class="trap">${esc(q.trap)}</div>
+        <h4>🧠 记忆口诀</h4><div class="tip">${esc(ref.tip)}</div>
+      </div>`;
+  }
+  const sheet=FP.list.map((x,k)=>`<span class="${k===FP.i?'cur ':''}${x.done?(x.ok?'ok':'bad'):''}" onclick="FP.i=${k};fRender();scrollTo(0,0)">${k+1}</span>`).join('');
+  $('#app').innerHTML=`<div class="card">
+    <div class="row" style="justify-content:space-between"><b>${FP.title}　${FP.i+1}/${FP.list.length}</b><span>已答 ${nDone}　对 ${nOk}</span></div>
+    <div class="bar"><i style="width:${nDone/FP.list.length*100}%"></i></div>
+  </div>
+  <div class="card">
+    <div class="meta"><span class="tag">${esc(q.tag)}</span><span class="tag">${esc(ref.cat)}</span>${r.wrong?`<span class="tag w">累计错 ${r.wrong} 次</span>`:''}</div>
+    <div class="stem">${esc(q.stem)}</div>
+    ${body}${res}
+    <div class="row" style="margin-top:12px">
+      <button class="btn g s" onclick="fNav(-1)">← 上一题</button>
+      <button class="btn s" onclick="fNav(1)">${FP.i===FP.list.length-1?'完成本组':'下一题 →'}</button>
+      <button class="btn r s" onclick="go('formula')">返回公式页</button>
+    </div>
+  </div>
+  <div class="card"><b>答题卡</b><div class="sheet">${sheet}</div></div>`;
+}
+
+function fSlotClick(idx){
+  const it=FP.list[FP.i];if(it.done)return;
+  if(it.slots[idx]){it.slots[idx]=null;it.active=idx}
+  else it.active=idx;
+  fRender();
+}
+function fChipClick(cid){
+  const it=FP.list[FP.i];if(it.done)return;
+  if(it.slots.includes(cid))return;
+  let pos=it.active;
+  if(it.slots[pos]!==null){const empty=it.slots.indexOf(null);if(empty<0)return;pos=empty}
+  it.slots[pos]=cid;
+  const next=it.slots.indexOf(null);
+  if(next>=0)it.active=next;
+  fRender();
+}
+function fClearFill(){
+  const it=FP.list[FP.i];if(it.done)return;
+  it.slots=Array(it.q.ans.length).fill(null);it.active=0;fRender();
+}
+function fCheckFill(){
+  const it=FP.list[FP.i];if(it.done||it.slots.some(x=>!x))return;
+  it.ok=it.slots.every((v,k)=>v===it.q.ans[k]);
+  it.done=true;
+  fRecord(it.q,it.ok);
+  fRender();
+}
+function fPickMC(pos){
+  const it=FP.list[FP.i];if(it.done)return;
+  it.pick=pos;
+  it.ok=(it.ord[pos]===it.q.ans);
+  it.done=true;
+  fRecord(it.q,it.ok);
+  fRender();
+}
+function fNav(d){
+  if(!FP)return;
+  const n=FP.i+d;
+  if(n>=0&&n<FP.list.length){FP.i=n;fRender();scrollTo(0,0)}
+  else if(n>=FP.list.length){
+    const dN=FP.list.filter(x=>x.done).length,oN=FP.list.filter(x=>x.done&&x.ok).length;
+    if(confirm(`本组公式练习已完成 ${dN}/${FP.list.length} 题，答对 ${oN} 题。返回公式专练页？`))go('formula');
+  }
+}
 
 /* 考前寄语弹窗 */
 function isEggOpen(){const m=$('#eggMask');return m&&!m.classList.contains('hidden')}
