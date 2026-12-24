@@ -416,17 +416,18 @@ function wrong(){
 
 /* 题库/背题 */
 function browse(){
-  const kw=window._bk||'',cat=window._bc||'';
-  const l=BANK.filter(q=>(!cat||q.cat===cat)&&(!kw||(q.q+(q.o||[]).join('')+q.kp).includes(kw)));
-  $('#app').innerHTML=`<div class="card"><div class="row"><input type="text" id="kw" placeholder="搜索关键词，如 校准 / EDTA / 恒重" value="${esc(kw)}" style="flex:1">
-   <select id="bc"><option value="">全部考点</option>${CATS.map(c=>`<option ${c===cat?'selected':''}>${c}</option>`).join('')}</select>
-   <button class="btn s" onclick="_bk=$('#kw').value;_bc=$('#bc').value;browse()">搜索</button></div>
+  const kw=window._bk||'',cat=window._bc||'',tp=window._bt||'';
+  const l=BANK.filter(q=>(!tp||q.t===tp)&&(!cat||q.cat===cat)&&(!kw||(q.q+(q.o||[]).join('')+q.kp).includes(kw)));
+  $('#app').innerHTML=`<div class="card"><div class="row"><input type="text" id="kw" placeholder="搜索关键词，如 校准 / EDTA / 恒重" value="${esc(kw)}" style="flex:1" onkeydown="if(event.key==='Enter'){_bk=this.value;_bc=$('#bc').value;_bt=$('#bt').value;browse()}">
+   <select id="bt" onchange="_bk=$('#kw').value;_bc=$('#bc').value;_bt=this.value;browse()"><option value="" ${tp===''?'selected':''}>全部题型</option><option value="s" ${tp==='s'?'selected':''}>选择题</option><option value="j" ${tp==='j'?'selected':''}>判断题</option></select>
+   <select id="bc" onchange="_bk=$('#kw').value;_bc=this.value;_bt=$('#bt').value;browse()"><option value="">全部考点</option>${CATS.map(c=>`<option ${c===cat?'selected':''}>${c}</option>`).join('')}</select>
+   <button class="btn s" onclick="_bk=$('#kw').value;_bc=$('#bc').value;_bt=$('#bt').value;browse()">搜索</button></div>
    <span class="kbd">共 ${l.length} 题 · 背题模式直接显示答案与口诀</span>
-   <button class="btn s" onclick="startPractice(_bl,'检索结果练习')">刷这些题</button></div>
-   <div class="card list">${l.slice(0,200).map(q=>`<div class="item"><div class="meta"><span class="tag">${q.t==='s'?'单选':'判断'} #${q.n}</span><span class="tag">${esc(q.cat)}</span></div>
+   <button class="btn s" onclick="startPractice(_bl,'检索结果练习')" ${l.length?'':'disabled'}>刷这些题</button></div>
+   <div class="card list">${l.length?l.slice(0,400).map(q=>`<div class="item"><div class="meta"><span class="tag">${q.t==='s'?'单选':'判断'} #${q.n}</span><span class="tag">${esc(q.cat)}</span></div>
    <div>${esc(q.q)}</div>${q.t==='s'?q.o.map((o,k)=>`<div style="font-size:14px;${'ABCD'[k]===q.a?'color:#17602c;font-weight:700':'color:#667'}">${esc(o)}</div>`).join(''):`<div style="color:#17602c;font-weight:700">答案：${q.a}</div>`}
    <div class="tip" style="background:#eefaf2;padding:4px 8px;border-radius:6px;margin-top:4px;font-size:13.5px">🧠 ${esc(q.tip)}</div>
-   <details><summary style="cursor:pointer;color:#2b5ecb;font-size:13px">完整解析</summary>${expHtml(q)}</details></div>`).join('')}${l.length>200?'<p class="kbd">仅显示前 200 条，请缩小范围</p>':''}</div>`;
+   <details><summary style="cursor:pointer;color:#2b5ecb;font-size:13px">完整解析</summary>${expHtml(q)}</details></div>`).join(''):'<p class="kbd">没有符合条件的题目</p>'}</div>`;
   window._bl=l;
 }
 
