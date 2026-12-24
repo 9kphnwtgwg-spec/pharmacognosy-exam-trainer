@@ -56,10 +56,12 @@ textarea{width:100%;min-height:60px}
 .egg-card{position:relative;width:min(88vw,380px);max-height:100%;overflow-y:auto;background:#ffffff;border:1px solid rgba(26,58,138,.10);border-radius:18px;padding:30px 26px 24px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.18);animation:eggPop .26s ease-out both}
 .egg-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#1a3a8a,#3b6fe0);border-radius:18px 18px 0 0}
 @keyframes eggPop{0%{opacity:0;transform:scale(.97) translateY(10px)}100%{opacity:1;transform:scale(1) translateY(0)}}
-.egg-kicker{display:inline-block;font-size:12px;font-weight:600;letter-spacing:1.2px;color:#2b5ecb;background:#eef2ff;padding:4px 10px;border-radius:999px;margin-bottom:14px}
-.egg-title{font-size:23px;font-weight:700;color:#111827;letter-spacing:.5px;line-height:1.35;margin-bottom:12px}
-.egg-sub{font-size:14.5px;color:#4b5563;line-height:1.75;margin-bottom:22px}
-.egg-sub strong{display:inline-block;margin-top:4px;font-size:16px;color:#1a3a8a;font-weight:700}
+.egg-kicker{display:inline-block;font-size:12px;font-weight:600;letter-spacing:2px;color:#2b5ecb;background:#eef2ff;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.egg-title{font-size:26px;font-weight:700;color:#111827;letter-spacing:2px;line-height:1.3;margin-bottom:14px}
+.egg-pills{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.egg-pills span{background:#f3f6ff;border:1px solid #dbe5ff;color:#1e40af;font-size:14.5px;font-weight:600;padding:5px 14px;border-radius:999px;letter-spacing:1px;white-space:nowrap}
+.egg-sub{font-size:14px;color:#64748b;line-height:1.65;margin-bottom:22px}
+.egg-sub strong{display:inline-block;margin-top:4px;font-size:18px;letter-spacing:1px;color:#1a3a8a;font-weight:700}
 .egg-go{width:100%;min-height:46px;border:0;border-radius:11px;padding:11px 18px;font-size:15.5px;font-weight:600;color:#fff;cursor:pointer;background:#1e40af;touch-action:manipulation;transition:background-color .15s ease,transform .12s ease}
 .egg-go:hover{background:#1a3a8a}
 .egg-go:active{transform:scale(.98)}
@@ -74,7 +76,7 @@ body.egg-open{overflow:hidden}
   .egg-btn{min-width:44px;min-height:44px;padding:0 11px;justify-content:center;font-size:16px;flex:none}
   .egg-btn .egg-lbl{display:none}
   .egg-card{padding:26px 20px 20px;border-radius:16px}
-  .egg-title{font-size:21px}
+  .egg-title{font-size:23px}
   nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;flex-wrap:nowrap;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#17337c;box-shadow:0 -3px 14px rgba(20,40,90,.22);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   nav::-webkit-scrollbar{display:none}
   nav button{flex:1 0 auto;min-width:44px;min-height:44px;padding:8px 7px;font-size:13px;line-height:1.2;white-space:nowrap;border-radius:12px}
@@ -118,7 +120,8 @@ body.egg-open{overflow:hidden}
   .card{padding:12px}
   .catrow .rate{font-size:11.5px}
   header h1{font-size:15.5px}
-  .egg-title{font-size:19.5px}
+  .egg-title{font-size:21px}
+  .egg-pills span{padding:5px 11px;font-size:13.5px}
 }
 @media (hover:none){
   .btn:active,nav button:active,.sheet span:active{filter:brightness(.93)}
@@ -132,9 +135,10 @@ body.egg-open{overflow:hidden}
 <div class="wrap" id="app"></div>
 <div id="eggMask" class="egg-mask hidden" role="dialog" aria-modal="true" aria-labelledby="eggTitle" onclick="if(event.target===this)hideEgg()">
   <div class="egg-card">
-    <div class="egg-kicker">生药检验 · 考前寄语</div>
-    <h2 class="egg-title" id="eggTitle">考试顺利，稳稳拿下。</h2>
-    <p class="egg-sub">错过的都弄懂了，进考场就只是走个过场。<br><strong>肯定过！</strong></p>
+    <div class="egg-kicker">生药学子</div>
+    <h2 class="egg-title" id="eggTitle">考试顺利</h2>
+    <div class="egg-pills"><span>手稳</span><span>手快</span><span>手准</span></div>
+    <p class="egg-sub">理论题<br><strong>蒙对 · 答对！</strong></p>
     <button type="button" class="egg-go" onclick="hideEgg()">开始练习</button>
     <div class="egg-hint">点击空白处可关闭</div>
   </div>
