@@ -230,7 +230,7 @@ function record(q,ans){
 
 /* 视图路由 */
 let view='home';
-document.getElementById('nav').onclick=e=>{const v=e.target.dataset.v;if(v)go(v)};
+document.getElementById('nav').onclick=e=>{const b=e.target.closest('button[data-v]');if(b)go(b.dataset.v)};
 function go(v){view=v;clearAutoNext();stopTimer();FP=null;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));({home,formula,wrong,browse,stats,settings})[v]();scrollTo(0,0)}
 
 function home(){
@@ -290,27 +290,29 @@ function renderCard(){
   }else{
     opts='<div class="jrow">'+['对','错'].map(v=>{let c='opt';if(a!==undefined){if(!hideAns)c+=' lock';if(hideAns){if(v===a)c+=' sel'}else if(v===q.a)c+=' right';else if(v===a)c+=' wrong'}return `<div class="${c}" onclick="answer('${v}')">${v==='对'?'√ 正确':'× 错误'}</div>`}).join('')+'</div>';
   }
-  let res='';
+  let resBar='',expBlock='';
   if(a!==undefined&&!hideAns){
     const ok=a===q.a,disp=q.t==='s'?L[it.ord.indexOf(L.indexOf(q.a))]+'．'+esc(optText(q.o[L.indexOf(q.a)])):q.a;
-    res=`<div class="res ${ok?'ok':'bad'}">${ok?'✓ 回答正确':'✗ 回答错误'}　正确答案：${disp}${r.inPool?`　<span class="tag w">错题池 · 连对 ${r.streak}/${S.cfg.need}</span>`:''}</div>`+(P.exam&&!P.done?'<div class="kbd">交卷后可看解析</div>':expHtml(q));
+    resBar=`<div class="res ${ok?'ok':'bad'}">${ok?'✓ 回答正确':'✗ 回答错误'}　正确答案：${disp}${r.inPool?`　<span class="tag w">错题池 · 连对 ${r.streak}/${S.cfg.need}</span>`:''}</div>`;
+    expBlock=(P.exam&&!P.done?'<div class="kbd">交卷后可看解析</div>':expHtml(q));
   }else if(hideAns&&a!==undefined){
-    res='<div class="kbd">已作答，可选择其他选项修改；交卷后显示答案与解析。</div>';
+    resBar='<div class="kbd">已作答，可选择其他选项修改；交卷后显示答案与解析。</div>';
   }
-  const sheet=P.list.map((x,k)=>{const aa=P.ans[k];return `<span class="${k===P.i?'cur ':''}${aa===undefined?'':(hideAns?'sel':(aa===x.q.a?'ok':'bad'))}" onclick="P.i=${k};renderCard()">${k+1}</span>`}).join('');
+  const sheet=P.list.map((x,k)=>{const aa=P.ans[k];return `<span class="${k===P.i?'cur ':''}${aa===undefined?'':(hideAns?'sel':(aa===x.q.a?'ok':'bad'))}" onclick="clearAutoNext();P.i=${k};renderCard();scrollTo(0,0)">${k+1}</span>`}).join('');
   const nOk=Object.entries(P.ans).filter(([k,v])=>v===P.list[k].q.a).length,nA=Object.keys(P.ans).length;
   const statTxt=hideAns?`已答 ${nA}`:`已答 ${nA}　对 ${nOk}`;
   $('#app').innerHTML=`<div class="card">
    <div class="row" style="justify-content:space-between"><b>${P.title}　${P.i+1}/${P.list.length}</b><span>${statTxt}</span></div>
    <div class="bar"><i style="width:${nA/P.list.length*100}%"></i></div></div>
    <div class="card"><div class="meta"><span class="tag">${q.t==='s'?'单选':'判断'} #${q.n}</span><span class="tag">${esc(q.cat)}</span>${r.wrong?`<span class="tag w">累计错 ${r.wrong} 次</span>`:''}${r.mastered?'<span class="tag k">已掌握</span>':''}</div>
-   <div class="stem">${esc(q.q)}</div>${opts}${res}
+   <div class="stem">${esc(q.q)}</div>${opts}${resBar}
    <div class="row" style="margin-top:12px">
     <button class="btn g s" onclick="nav(-1)">← 上一题</button><button class="btn s" onclick="nav(1)">下一题 →</button>
     <button class="btn g s" onclick="toggleStar('${q.id}')">${r.star?'★ 已标星':'☆ 标星'}</button>
     <button class="btn g s" onclick="toggleMaster('${q.id}')">${r.mastered?'取消已掌握':'✔ 标为已掌握'}</button>
     <button class="btn r s" onclick="go('home')">结束</button></div>
-   <div class="kbd shortcut">快捷键：1-4 / A-D 选择，←/→ 切题，J=对 F=错，S 标星</div></div>
+   ${expBlock}
+   <div class="kbd shortcut" style="margin-top:8px">快捷键：1-4 / A-D 选择，←/→ 切题，J=对 F=错，S 标星</div></div>
    <div class="card"><b>答题卡</b>${hideAns?'<span class="kbd">　交卷前可点题号返回修改</span>':''}<div class="sheet">${sheet}</div></div>`;
 }
 function expHtml(q){
@@ -446,11 +448,11 @@ function settings(){
    <div class="row">错题连续答对 <input type="number" min="1" max="5" value="${S.cfg.need}" style="width:60px" onchange="S.cfg.need=+this.value||2;save()"> 次后移出错题池</div>
    <label class="ck"><input type="checkbox" ${S.cfg.shuffleQ!==false?'checked':''} onchange="S.cfg.shuffleQ=this.checked;save()"> 默认打乱题目顺序（刷错题/标星/题库时随机出题）</label>
    <label class="ck" style="margin-top:6px"><input type="checkbox" ${S.cfg.shuffle?'checked':''} onchange="S.cfg.shuffle=this.checked;save()"> 单选题选项乱序（防止靠位置记答案）</label>
-   <label class="ck" style="margin-top:6px"><input type="checkbox" ${S.cfg.autoNext!==false?'checked':''} onchange="S.cfg.autoNext=this.checked;save()"> 答对后自动进入下一题（练习模式）</label></div>
+   <label class="ck" style="margin-top:6px"><input type="checkbox" ${S.cfg.autoNext!==false?'checked':''} onchange="S.cfg.autoNext=this.checked;save()"> 答对后自动进入下一题（练习模式与公式专练）</label></div>
    <div class="card"><h3>备份与恢复</h3><p class="kbd">题目、答题进度和笔记只保存在当前浏览器本地，不会上传到服务器；换浏览器/清缓存前请先导出。</p>
    <button class="btn" onclick="exportData()">导出备份 JSON</button>
    <label class="btn g" style="display:inline-block">导入备份<input type="file" accept=".json" class="hidden" onchange="importData(this)"></label>
-   <button class="btn r" onclick="if(confirm('确定清空所有进度、错题与笔记？'))(localStorage.removeItem(KEY),S=load(),go('home'))">清空全部数据</button></div>`;
+   <button class="btn r" onclick="if(confirm('确定清空所有进度、错题与笔记？'))(localStorage.removeItem(KEY),S=load(),go('home'))">清空全部数据</button><div class="kbd" style="margin-top:10px">当前版本：2026.12.24-r6</div></div>`;
 }
 function exportData(){const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='生药错题备份_'+new Date().toISOString().slice(0,10)+'.json';a.click()}
 function importData(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{S=normalize(JSON.parse(t));save();alert('导入成功');go('home')}catch(e){alert('文件格式错误')}})}
@@ -875,10 +877,10 @@ function fRender(){
       return `<div class="${c}" onclick="fPickMC(${pos})"><div class="fm-opt-box"><b>${L}.</b><span>${q.opts[origIdx]}</span></div></div>`;
     }).join('');
   }
-  let res='';
+  let resBar='',expBlock='';
   if(it.done){
-    res=`<div class="res ${it.ok?'ok':'bad'}">${it.ok?'✓ 回答正确':'✗ 回答错误'}${r.inPool?`　<span class="tag w">公式错题池 · 连对 ${r.streak}/${S.cfg.need}</span>`:(r.solvedAt?'　<span class="tag k">已攻克</span>':'')}</div>
-      <div class="exp">
+    resBar=`<div class="res ${it.ok?'ok':'bad'}">${it.ok?'✓ 回答正确':'✗ 回答错误'}${r.inPool?`　<span class="tag w">公式错题池 · 连对 ${r.streak}/${S.cfg.need}</span>`:(r.solvedAt?'　<span class="tag k">已攻克</span>':'')}</div>`;
+    expBlock=`<div class="exp">
         <h4>📐 标准公式（${esc(ref.title)} · 单位 ${esc(ref.unit)}）</h4>
         <div class="fm-box" style="margin:6px 0">${ref.html()}</div>
         <h4>💡 解析</h4><div>${esc(q.exp)}</div>
@@ -894,12 +896,13 @@ function fRender(){
   <div class="card">
     <div class="meta"><span class="tag">${esc(q.tag)}</span><span class="tag">${esc(ref.cat)}</span>${r.wrong?`<span class="tag w">累计错 ${r.wrong} 次</span>`:''}</div>
     <div class="stem">${esc(q.stem)}</div>
-    ${body}${res}
+    ${body}${resBar}
     <div class="row" style="margin-top:12px">
       <button class="btn g s" onclick="fNav(-1)">← 上一题</button>
       <button class="btn s" onclick="fNav(1)">${FP.i===FP.list.length-1?'完成本组':'下一题 →'}</button>
       <button class="btn r s" onclick="go('formula')">返回公式页</button>
     </div>
+    ${expBlock}
   </div>
   <div class="card"><b>答题卡</b><div class="sheet">${sheet}</div></div>`;
 }
