@@ -885,7 +885,7 @@ function fRender(){
         <h4>🧠 记忆口诀</h4><div class="tip">${esc(ref.tip)}</div>
       </div>`;
   }
-  const sheet=FP.list.map((x,k)=>`<span class="${k===FP.i?'cur ':''}${x.done?(x.ok?'ok':'bad'):''}" onclick="FP.i=${k};fRender();scrollTo(0,0)">${k+1}</span>`).join('');
+  const sheet=FP.list.map((x,k)=>`<span class="${k===FP.i?'cur ':''}${x.done?(x.ok?'ok':'bad'):''}" onclick="clearAutoNext();FP.i=${k};fRender();scrollTo(0,0)">${k+1}</span>`).join('');
   $('#app').innerHTML=`<div class="card">
     <div class="row" style="justify-content:space-between"><b>${FP.title}　${FP.i+1}/${FP.list.length}</b><span>已答 ${nDone}　对 ${nOk}</span></div>
     <div class="bar"><i style="width:${nDone/FP.list.length*100}%"></i></div>
@@ -925,10 +925,19 @@ function fClearFill(){
 }
 function fCheckFill(){
   const it=FP.list[FP.i];if(it.done||it.slots.some(x=>!x))return;
+  clearAutoNext();
   it.ok=it.slots.every((v,k)=>v===it.q.ans[k]);
   it.done=true;
   fRecord(it.q,it.ok);
   fRender();
+  if(it.ok&&S.cfg.autoNext!==false&&FP.i<FP.list.length-1){
+    const curFP=FP,idx=FP.i,resEl=$('.res');
+    if(resEl)resEl.insertAdjacentHTML('beforeend','<div class="kbd">答对，即将进入下一题…</div>');
+    autoNextTimer=setTimeout(()=>{
+      autoNextTimer=null;
+      if(FP===curFP&&FP.i===idx&&FP.list[idx].done)fNav(1);
+    },700);
+  }
 }
 function fPickMC(pos){
   const it=FP.list[FP.i];if(it.done)return;
@@ -940,6 +949,12 @@ function fPickMC(pos){
 }
 function fNav(d){
   if(!FP)return;
+  clearAutoNext();
+  const it=FP.list[FP.i];
+  if(d>0&&it&&it.q.kind==='fill'&&!it.done&&it.slots.every(Boolean)){
+    fCheckFill();
+    return;
+  }
   const n=FP.i+d;
   if(n>=0&&n<FP.list.length){FP.i=n;fRender();scrollTo(0,0)}
   else if(n>=FP.list.length){
