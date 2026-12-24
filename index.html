@@ -245,7 +245,7 @@ function home(){
    <div class="stat"><b>${last?last.score.toFixed(1):'—'}</b><span>上次模拟考</span></div>
   </div></div>
   <div class="card fm-entry"><div class="fm-entry-top"><h3>📐 考试公式专练</h3><span class="fm-badge">7 个公式 · ${FQS.length} 题</span></div>
-   <p class="kbd">已练 ${FQS.filter(q=>S.frec[q.id]&&S.frec[q.id].done).length}/${FQS.length} 题 · 待攻克公式错题 <b style="color:${fPool().length?'#d97706':'#2ea44f'}">${fPool().length}</b> 题（点选积木填空 + 选择题 + 速查背诵）</p>
+   <p class="kbd">已练 ${FQS.filter(q=>S.frec[q.id]&&S.frec[q.id].done).length}/${FQS.length} 题 · 待攻克公式错题 <b style="color:${fPool().length?'#d97706':'#2ea44f'}">${fPool().length}</b> 题（点选积木填空 + 选正确公式 + 速查背诵）</p>
    <button class="btn" onclick="go('formula');fStart('all')">开始公式刷题</button>
    <button class="btn g" onclick="go('formula');fStart('pool')" ${fPool().length?'':'disabled'}>公式错题（${fPool().length}）</button>
    <button class="btn g" onclick="go('formula');fTab='cards';formula()">速查 / 遮盖背诵</button></div>
@@ -522,7 +522,7 @@ const FORMULAS=[
 ];
 const FBY={};FORMULAS.forEach(f=>FBY[f.id]=f);
 
-/* 公式题库：24 题（12 道点选积木填空 + 12 道选择题） */
+/* 公式题库：19 题（12 道点选积木填空 + 7 道选正确公式） */
 const FQS=[
   /* === ① 点选积木填空（12 题） === */
   {
@@ -668,10 +668,10 @@ const FQS=[
     trap:'最易把紫外吸光度 A 和旋光度 α 搞混。'
   },
 
-  /* === ② 药品/项目匹配公式与单位选择（7 题） === */
+  /* === ② 选正确公式（7 题，覆盖全部 7 个公式） === */
   {
-    id:'fq13',kind:'mc',fid:'f1',tag:'药品配公式',
-    stem:'测定【阿司匹林、药用硼砂】含量时，应使用哪个公式？',
+    id:'fq13',kind:'mc',fid:'f1',tag:'选正确公式',
+    stem:'测定【阿司匹林、药用硼砂】含量时，正确的计算公式是？',
     opts:[
       fwrap(`<i>C</i> = ${ff(`<i>T·F·</i>${fc('<i>V</i>')}`,fc('<i>m</i><sub>s</sub>'))} × 100%`),
       fwrap(`<i>C</i> = ${ff(`<i>T·F·</i>${fc('<i>V</i>')}`,'<i>V</i><sub>s</sub>')} × 100%`),
@@ -683,8 +683,8 @@ const FQS=[
     trap:'选项 B 是醋酸（液体），选项 C 是氢氧化钠标定，选项 D 是紫外法。'
   },
   {
-    id:'fq14',kind:'mc',fid:'f2',tag:'药品配公式',
-    stem:'测定【醋酸】含量时，应使用哪个公式？',
+    id:'fq14',kind:'mc',fid:'f2',tag:'选正确公式',
+    stem:'测定【醋酸】含量时，正确的计算公式是？',
     opts:[
       fwrap(`<i>C</i> = ${ff(`<i>T·F·</i>${fc('<i>V</i>')}`,'<i>V</i><sub>s</sub>')} × 100%`),
       fwrap(`<i>C</i> = ${ff(`<i>T·F·</i>${fc('<i>V</i>')}`,fc('<i>m</i><sub>s</sub>'))} × 100%`),
@@ -696,8 +696,8 @@ const FQS=[
     trap:'不要误选分母为 ○mₛ 的阿司匹林公式。'
   },
   {
-    id:'fq15',kind:'mc',fid:'f3',tag:'药品配公式',
-    stem:'标定【0.1 mol/L 或 0.2 mol/L 氢氧化钠】滴定液时，应使用哪个公式？',
+    id:'fq15',kind:'mc',fid:'f3',tag:'选正确公式',
+    stem:'标定【0.1 mol/L 或 0.2 mol/L 氢氧化钠】滴定液时，正确的计算公式是？',
     opts:[
       fwrap(`<i>C</i> = ${ff(`${fc('<i>m</i>')}×10<sup>3</sup>`,`<i>M·</i>${fc('<i>V</i>')}`)}`),
       fwrap(`<i>C</i> = ${ff(`<i>T·F·</i>${fc('<i>V</i>')}`,fc('<i>m</i><sub>s</sub>'))} × 100%`),
@@ -709,8 +709,8 @@ const FQS=[
     trap:'选项 D 漏了 10³ 还误加 ×100%，是典型伪公式。'
   },
   {
-    id:'fq16',kind:'mc',fid:'f4',tag:'药品配公式',
-    stem:'标定【碘】滴定液时，应使用哪个公式？',
+    id:'fq16',kind:'mc',fid:'f4',tag:'选正确公式',
+    stem:'标定【碘】滴定液时，正确的计算公式是？',
     opts:[
       fwrap(`<i>C</i> = ${ff(`<i>C</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>·${fc('<i>V</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>')}`,'2<i>V</i><sub>I<sub>2</sub></sub>')}`),
       fwrap(`<i>C</i> = ${ff(`<i>C</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>·${fc('<i>V</i><sub>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></sub>')}`,'<i>V</i><sub>I<sub>2</sub></sub>')}`),
@@ -722,20 +722,20 @@ const FQS=[
     trap:'选项 B 漏了 2，选项 D 把 2 错放到分子上。'
   },
   {
-    id:'fq17',kind:'mc',fid:'f5',tag:'药品配公式',
-    stem:'【维生素 B₁₂、对乙酰氨基酚、烟酸】属于哪一类公式的测定项目？',
+    id:'fq17',kind:'mc',fid:'f5',tag:'选正确公式',
+    stem:'测定【维生素 B₁₂、对乙酰氨基酚、烟酸】（紫外）含量时，正确的计算公式是（按报告纸原样）？',
     opts:[
-      '紫外分光光度法（单位 %）',
-      '滴定含量测定（单位 %）',
-      '滴定液标定（单位 mol/L）',
-      '旋光度法（单位 %）'
+      fwrap(`<i>C</i> = ${ff(`${fc('<i>A</i>')}×1%`,'<i>E</i>×<span class="fm-txt">供试液浓度</span>×10<sup>-6</sup>')} × 100%`),
+      fwrap(`<i>C</i> = ${ff(`${fc('<i>A</i>')}`,'<i>E</i>×<span class="fm-txt">供试液浓度</span>×10<sup>-6</sup>')} × 100%`),
+      fwrap(`<i>C</i> = ${ff(`${fc('<i>A</i>')}×1%`,'<i>E</i>×<span class="fm-txt">供试液浓度</span>×10<sup>3</sup>')} × 100%`),
+      fwrap(`<i>C</i> = ${ff(`${ff(fc('<i>α</i>'),'<i>L</i>',true)}×1.124`,'<span class="fm-txt">供试液浓度</span>')} × 100%`)
     ],
     ans:0,
-    exp:'实验报告第 3 项明确标注：紫外对应维生素 B₁₂、对乙酰氨基酚、烟酸，单位 %。',
-    trap:'别和滴定含量测定（阿司匹林、药用硼砂、醋酸）混在一起。'
+    exp:'紫外（维生素 B₁₂、对乙酰氨基酚、烟酸）按报告纸原式为 C = (○A × 1%) / (E × 供试液浓度(g/100mL) × 10⁻⁶) × 100%。（提示：实际换算中 g/100mL 通常不再乘 10⁻⁶，考试以老师报告纸标准为准。）',
+    trap:'别漏了分子的 ×1%，别把分母 10⁻⁶ 错看成 10³，也别和旋光度公式搞混。'
   },
   {
-    id:'fq18',kind:'mc',fid:'f7',tag:'药品配公式',
+    id:'fq18',kind:'mc',fid:'f7',tag:'选正确公式',
     stem:'测定【葡萄糖】含量时，正确的计算公式是？',
     opts:[
       fwrap(`<i>C</i> = ${ff(`${ff(fc('<i>α</i>'),'<i>L</i>',true)}×2.0852`,'<span class="fm-txt">供试液浓度</span>')} × 100%`),
@@ -748,84 +748,17 @@ const FQS=[
     trap:'选项 B 是果糖的常数 1.124；选项 C 错写成 α×L。'
   },
   {
-    id:'fq19',kind:'mc',fid:'f3',tag:'单位辨析',
-    stem:'这 7 个考试公式中，哪些计算结果的单位是 mol/L？（其余均为 %）',
+    id:'fq19',kind:'mc',fid:'f6',tag:'选正确公式',
+    stem:'测定【果糖】含量时，正确的计算公式是？',
     opts:[
-      '氢氧化钠标定、碘标定',
-      '阿司匹林、药用硼砂、醋酸',
-      '维生素 B₁₂、对乙酰氨基酚、烟酸',
-      '果糖、葡萄糖'
+      fwrap(`<i>C</i> = ${ff(`${ff(fc('<i>α</i>'),'<i>L</i>',true)}×1.124`,'<span class="fm-txt">供试液浓度</span>')} × 100%`),
+      fwrap(`<i>C</i> = ${ff(`${ff(fc('<i>α</i>'),'<i>L</i>',true)}×2.0852`,'<span class="fm-txt">供试液浓度</span>')} × 100%`),
+      fwrap(`<i>C</i> = ${ff(`${fc('<i>α</i>')}×<i>L</i>×1.124`,'<span class="fm-txt">供试液浓度</span>')} × 100%`),
+      fwrap(`<i>C</i> = ${ff(`${fc('<i>A</i>')}×1%`,'<i>E</i>×<span class="fm-txt">供试液浓度</span>×10<sup>-6</sup>')} × 100%`)
     ],
     ans:0,
-    exp:'只有“滴定标定”类（0.1/0.2 mol/L 氢氧化钠、碘）结果是浓度 mol/L；含量测定、紫外、旋光度法结果均为百分含量 %。',
-    trap:'记住“标定看 mol/L，含量测定全看 %”。'
-  },
-
-  /* === ③ 公式找茬/避坑选择（5 题） === */
-  {
-    id:'fq20',kind:'mc',fid:'f7',tag:'公式找茬',
-    stem:'以下【葡萄糖】公式被红笔划掉改正了，原错处是什么？',
-    opts:[
-      '常数 1.124 写错了，应改为 2.0852',
-      '分子 α/L 写反了，应改为 L/α',
-      '末尾 ×100% 应改为 ×10³',
-      '单位 % 应改为 mol/L'
-    ],
-    ans:0,
-    exp:'报告纸第 5 题原本照抄第 4 题果糖的 1.124，红笔划掉订正为 2.0852。',
-    trap:'考试时果糖和葡萄糖放一起最容易抄串常数！'
-  },
-  {
-    id:'fq21',kind:'mc',fid:'f4',tag:'公式找茬',
-    stem:'某同学写出碘标定公式 C = (C_Na₂S₂O₃ · V_Na₂S₂O₃) / V_I₂，错在哪里？',
-    opts:[
-      '分母漏了系数 2（应为 2V_I₂）',
-      '分子漏了 ×10³',
-      '末尾漏了 ×100%',
-      '分母应该换成 mₛ'
-    ],
-    ans:0,
-    exp:'碘与硫代硫酸钠按 1:2 反应，必须除以 2，即分母为 2V_I₂；因为分子分母都有体积 mL 相互抵消，不需要 ×10³。',
-    trap:'对比记忆：NaOH 标定（质量/体积）要 ×10³；碘标定（体积/体积）不乘 10³，但分母要有 2！'
-  },
-  {
-    id:'fq22',kind:'mc',fid:'f3',tag:'公式找茬',
-    stem:'关于【氢氧化钠标定】公式，下列错误说法是？',
-    opts:[
-      '算完之后末尾还要再乘 100%',
-      '分子中的 m 需要乘 10³',
-      '分母是 M · V',
-      '结果单位是 mol/L'
-    ],
-    ans:0,
-    exp:'氢氧化钠标定求的是物质的量浓度（mol/L），不需要乘 100%！',
-    trap:'只有百分含量测定（%）末尾才乘 100%。'
-  },
-  {
-    id:'fq23',kind:'mc',fid:'f2',tag:'公式找茬',
-    stem:'某同学套用公式 C = (T·F·V) / mₛ × 100% 计算【醋酸】含量，错在哪里？',
-    opts:[
-      '醋酸的分母应为供试液体积 Vₛ，不是 mₛ',
-      '分子应改成 m × 10³',
-      '末尾不应乘 100%',
-      '醋酸应使用旋光度常数 1.124'
-    ],
-    ans:0,
-    exp:'阿司匹林、药用硼砂用 mₛ；醋酸是液体，分母用的是 Vₛ。',
-    trap:'两式长得几乎一样，盯住分母 mₛ vs Vₛ！'
-  },
-  {
-    id:'fq24',kind:'mc',fid:'f6',tag:'公式找茬',
-    stem:'某同学将旋光度法分子写成 (α × L) × 1.124，这错在哪里？',
-    opts:[
-      '应为旋光度除以液层厚度 (α / L)，不是相乘',
-      '常数 1.124 必须改成 1%',
-      '供试液浓度应放在分子上',
-      '末尾应改为 ×10⁻⁶'
-    ],
-    ans:0,
-    exp:'比旋度与 α/L 成正比（光程越长旋光角越大，需除以 L 归一化），所以必须是 α/L。',
-    trap:'牢记“α 在上、L 在下”。'
+    exp:'果糖旋光度法常数为 1.124，分子为 (○α / L) × 1.124，除以供试液浓度(g/100mL) 后 ×100%。',
+    trap:'选项 B 是葡萄糖的订正常数 2.0852；选项 C 错写成 α×L。'
   }
 ];
 const FQBY={};FQS.forEach(q=>FQBY[q.id]=q);
@@ -876,11 +809,11 @@ function formula(){
     </div>
     <div class="card">
       <h3>选择公式练习模式</h3>
-      <p class="kbd">点选积木拼公式（零输入负担）+ 选择题（药品配公式/单位、公式找茬）。公式错题独立保存，连续答对 ${S.cfg.need} 次自动移出。</p>
+      <p class="kbd">点选积木拼公式（零输入负担）+ 选择正确的公式（覆盖全部 7 个考试公式）。公式错题独立保存，连续答对 ${S.cfg.need} 次自动移出。</p>
       <div style="margin-top:8px">
         <button class="btn" onclick="fStart('all')">全部混合刷题（${FQS.length} 题）</button>
         <button class="btn g" onclick="fStart('fill')">只刷积木填空（${fillN} 题）</button>
-        <button class="btn g" onclick="fStart('mc')">只刷选择题（${mcN} 题）</button>
+        <button class="btn g" onclick="fStart('mc')">只刷选正确公式（${mcN} 题）</button>
         <button class="btn r" onclick="fStart('pool')" ${fp?'':'disabled'}>攻克公式错题（${fp} 题）</button>
       </div>
     </div>
@@ -900,7 +833,7 @@ function fStart(mode){
   else list=FQS.slice();
   if(!list.length){alert('这里暂时没有题目');return}
   if(S.cfg.shuffleQ!==false)list=shuffle(list);
-  const title={all:'公式混合专练',fill:'积木拼公式',mc:'公式选择题',pool:'公式错题攻坚'}[mode]||'公式专练';
+  const title={all:'公式混合专练',fill:'积木拼公式',mc:'选正确公式',pool:'公式错题攻坚'}[mode]||'公式专练';
   FP={
     title,i:0,
     list:list.map(q=>{
