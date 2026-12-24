@@ -923,13 +923,7 @@ function fClearFill(){
   const it=FP.list[FP.i];if(it.done)return;
   it.slots=Array(it.q.ans.length).fill(null);it.active=0;fRender();
 }
-function fCheckFill(){
-  const it=FP.list[FP.i];if(it.done||it.slots.some(x=>!x))return;
-  clearAutoNext();
-  it.ok=it.slots.every((v,k)=>v===it.q.ans[k]);
-  it.done=true;
-  fRecord(it.q,it.ok);
-  fRender();
+function fMaybeAutoNext(it){
   if(it.ok&&S.cfg.autoNext!==false&&FP.i<FP.list.length-1){
     const curFP=FP,idx=FP.i,resEl=$('.res');
     if(resEl)resEl.insertAdjacentHTML('beforeend','<div class="kbd">答对，即将进入下一题…</div>');
@@ -939,13 +933,24 @@ function fCheckFill(){
     },700);
   }
 }
+function fCheckFill(){
+  const it=FP.list[FP.i];if(it.done||it.slots.some(x=>!x))return;
+  clearAutoNext();
+  it.ok=it.slots.every((v,k)=>v===it.q.ans[k]);
+  it.done=true;
+  fRecord(it.q,it.ok);
+  fRender();
+  fMaybeAutoNext(it);
+}
 function fPickMC(pos){
   const it=FP.list[FP.i];if(it.done)return;
+  clearAutoNext();
   it.pick=pos;
   it.ok=(it.ord[pos]===it.q.ans);
   it.done=true;
   fRecord(it.q,it.ok);
   fRender();
+  fMaybeAutoNext(it);
 }
 function fNav(d){
   if(!FP)return;
